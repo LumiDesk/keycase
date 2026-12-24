@@ -16,14 +16,14 @@ dependencies:
   # 日期/时间格式化统一走 intl，不手拼用户可见日期。
   intl: ^0.20.3
   # 内置 Aegis 图标包是 SVG；渲染入口只有 lib/app/icons/ 一处。
-  flutter_svg: ^2.3.2
+  flutter_svg: ^2.6.0
   # 锚点菜单统一使用外部组件库，应用只负责把设计令牌桥接到 ThemeExtension。
   anchored_menu: ^0.1.4
   # 二维码扫描（添加令牌）。相机权限只在进入扫描页时申请。
-  mobile_scanner: ^7.5.0
+  mobile_scanner: ^7.5.1
   # 生物识别快捷解锁；系统弹窗文案使用 local_auth_android 的中文资源。
-  local_auth: ^3.0.2
-  local_auth_android: ^2.3.0
+  local_auth: ^3.0.4
+  local_auth_android: ^2.4.0
   # 设备偏好（主题、语言、自动锁定等）；绝不存放保险库数据。
   shared_preferences: ^2.5.6
   # 应用私有目录：保险库文件与图标包缓存。
@@ -31,7 +31,7 @@ dependencies:
   # 保险库/备份的路径拼接，不手写分隔符。
   path: ^1.9.0
   # 容器正文的 gzip 编解码（vault_container 使用）。
-  archive: ^4.6.0
+  archive: ^4.7.1
   # TOTP/HOTP/Steam 的 HMAC 实现。
   crypto: ^3.0.8
   # Argon2id 与 AES-256-GCM 的纯 Dart 实现，测试与运行时共用。
