@@ -31,6 +31,10 @@ gh pr diff <n> --stat
 
 - 依赖 PR：只应改 `.github/workflows/*`、`pubspec.yaml`、`pubspec.lock`。
 - 动了业务代码、Manifest 或签名配置的依赖 PR：停下问用户。
+- pub 依赖 PR：用仓库固定 Flutter 版本运行 `flutter pub get --enforce-lockfile`。必须通过且不改写 `pubspec.lock`；
+  失败时在该 PR 分支用 `flutter pub get` 重新生成锁文件并提交，再看必需检查。
+  Dependabot 生成的锁文件可能违反 Flutter SDK 固定的传递依赖（例如 `flutter_test` 固定 `test_api`），
+  而 CI 的普通 `flutter pub get` 会静默改写它，绿色 `verify` 不能证明锁文件一致。
 - 记录是否有**大版本跳跃**（如 `checkout 4 → 7`）：PR 上不构建安装包，合并后要盯 `main`。
 
 ## 3. 合并

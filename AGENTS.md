@@ -186,6 +186,8 @@ flutter build apk --release
 - `main` 受保护：必须经 PR，且必需状态检查通过；合并只用 **merge commit**。
 - 合并前确认 `mergeStateStatus=CLEAN` 且 `mergeable`，不要凭"看起来绿了"判断。
 - 依赖 PR（dependabot）只应改 `.github/workflows/*`、`pubspec.yaml`、`pubspec.lock`；动了别的就停下问。
+- pub 依赖 PR 合并前必须用固定 Flutter 3.47.2 运行 `flutter pub get --enforce-lockfile`，必须通过且不改写锁文件。
+  锁文件与 SDK 约束不一致时，由该版本 `flutter pub get` 重新生成并提交到 PR；不保留 Dependabot 生成的失配锁文件，不手改。
 - 大版本跳跃合并后必须确认 `main` 的 CI：PR 上不构建安装包，只有 `main` 会真正打包。
 - 合坏了用 `git revert -m 1 <merge-sha>` 开 PR 回滚；不 force push、不 reset 远端。
 - 步骤见 `.agents/skills/merge-pr/SKILL.md`；授权边界见 `.agents/CONVENTIONS.md`。

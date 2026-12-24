@@ -69,6 +69,15 @@
   SAF 导入都使用同一个整文件上限。导入走原生流式读取，在分配前检查声明大小并在读取中
   计数，不把所选文件复制到应用缓存。Aegis 导入对 scrypt 参数设上限，避免恶意文件把内存打满。
 
+## 工具链与依赖
+
+- **依赖锁文件以固定 Flutter 3.47.2 的解析结果为准。** `pubspec.lock` 必须能通过
+  `flutter pub get --enforce-lockfile`，且不得被该命令改写。Dependabot 生成的 pub 分组 PR
+  可能带有不符合 Flutter SDK 传递依赖约束的锁文件（例如 `flutter_test` 固定的 `test_api`）；
+  合并前必须用固定 Flutter 版本验证，不一致时由该版本 `flutter pub get` 重新生成并提交，
+  不手改锁文件。CI 的普通 `flutter pub get` 会静默重算锁文件，因此绿色 CI 本身不证明
+  锁文件与工具链一致。
+
 ## UI 与技术选型
 
 - **状态管理用 `ChangeNotifier` + `InheritedNotifier`**，不引入 Provider / Riverpod / Bloc。
