@@ -2,12 +2,16 @@
 
 All notable user-visible changes are recorded here. Internal refactors, tests and docs are not.
 
-## [Unreleased]
+## [1.2.8] - 2026-12-28
 
 ### Added
 
-- Appearance now groups settings into General and Bottom navigation, with a new tab page for reordering the first three tabs and showing or hiding them; Settings always comes last.
+- Appearance is grouped into General and Bottom navigation. Bottom navigation tabs can be reordered, and the first three tabs can be shown or hidden; Settings always comes last.
 - Bottom navigation can use a floating capsule style with icon-only destinations.
+
+### Changed
+
+- Bottom navigation follows the selected accent color in both styles, with secondary-text colors for unselected items.
 
 ## [1.2.7] - 2026-12-28
 
