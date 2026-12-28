@@ -58,18 +58,9 @@ class NavTabsSettingsPage extends StatelessWidget {
                 title: l10n.navTabsTitle,
                 onBack: () => Navigator.of(context).maybePop(),
               ),
-              Padding(
-                padding: const EdgeInsets.fromLTRB(16, 4, 16, 10),
-                child: Text(
-                  l10n.navTabsHint,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: kcMutedTextColor(context),
-                  ),
-                ),
-              ),
               Expanded(
                 child: ReorderableListView.builder(
-                  padding: const EdgeInsets.only(top: 2, bottom: 24),
+                  padding: const EdgeInsets.only(top: 8, bottom: 24),
                   buildDefaultDragHandles: false,
                   proxyDecorator: (child, index, animation) => Material(
                     color: Colors.transparent,
@@ -128,12 +119,24 @@ class NavTabsSettingsPage extends StatelessWidget {
               ),
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 8, 16, 14),
-                child: Text(
-                  l10n.navTabsSettingsLast,
-                  textAlign: TextAlign.center,
-                  style: theme.textTheme.bodySmall?.copyWith(
-                    color: kcMutedTextColor(context),
-                  ),
+                child: Column(
+                  children: <Widget>[
+                    Text(
+                      l10n.navTabsHint,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: kcMutedTextColor(context),
+                      ),
+                    ),
+                    const SizedBox(height: 4),
+                    Text(
+                      l10n.navTabsSettingsLast,
+                      textAlign: TextAlign.center,
+                      style: theme.textTheme.bodySmall?.copyWith(
+                        color: kcMutedTextColor(context),
+                      ),
+                    ),
+                  ],
                 ),
               ),
             ],

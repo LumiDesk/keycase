@@ -109,7 +109,7 @@ WebDAV 相关页面：`WebDavSettingsPage`（`lib/pages/webdav_settings_page.dar
 底部导航页签设置页：`NavTabsSettingsPage`（`lib/pages/nav_tabs_settings_page.dart`），
 用 `ReorderableListView` 的显式拖动柄（`ReorderableDragStartListener`）排序；行内复用
 `KcSettingsRow` + 行尾 `Switch`，拖动柄位于开关左侧。列表只含首页、登录项、令牌，设置页签
-固定排在最后，由页面底部小字说明。
+固定排在最后；拖动手柄和设置固定最后的说明都在页面底部小字区。
 
 ## 6. 纯函数
 

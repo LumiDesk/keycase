@@ -95,7 +95,18 @@ void main() {
       find.byKey(const ValueKey<String>('nav_tab_switch_settings')),
       findsNothing,
     );
+    expect(find.text('拖动右侧手柄调整顺序，关闭不需要的页签。'), findsOneWidget);
     expect(find.text('设置页签始终排在最后'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('拖动右侧手柄调整顺序，关闭不需要的页签。')).dy,
+      greaterThan(
+        tester
+            .getBottomLeft(
+              find.byKey(const ValueKey<String>('nav_tab_row_tokens')),
+            )
+            .dy,
+      ),
+    );
 
     // 拖拽区域在开关左侧，开关贴近行尾与其它设置行一致。
     final homeHandle = find.descendant(
