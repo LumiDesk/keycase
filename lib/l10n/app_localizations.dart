@@ -308,12 +308,6 @@ abstract class AppLocalizations {
   /// **'首页'**
   String get homeTitle;
 
-  /// No description provided for @homeSubtitle.
-  ///
-  /// In zh, this message translates to:
-  /// **'本机保险库 · 可选 WebDAV 加密备份'**
-  String get homeSubtitle;
-
   /// No description provided for @homeOverview.
   ///
   /// In zh, this message translates to:

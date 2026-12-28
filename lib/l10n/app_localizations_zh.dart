@@ -115,9 +115,6 @@ class AppLocalizationsZh extends AppLocalizations {
   String get homeTitle => '首页';
 
   @override
-  String get homeSubtitle => '本机保险库 · 可选 WebDAV 加密备份';
-
-  @override
   String get homeOverview => '保险库概览';
 
   @override

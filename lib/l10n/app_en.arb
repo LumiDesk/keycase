@@ -35,7 +35,6 @@
   "strengthGood": "Good",
   "strengthStrong": "Strong",
   "homeTitle": "Home",
-  "homeSubtitle": "Local vault · optional encrypted WebDAV backup",
   "homeOverview": "Vault overview",
   "statLogins": "Logins",
   "statTokens": "Tokens",
