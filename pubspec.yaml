@@ -27,7 +27,7 @@ dependencies:
   # 设备偏好（主题、语言、自动锁定等）；绝不存放保险库数据。
   shared_preferences: ^2.5.6
   # 应用私有目录：保险库文件与图标包缓存。
-  path_provider: ^2.1.6
+  path_provider: ^2.1.7
   # 保险库/备份的路径拼接，不手写分隔符。
   path: ^1.9.0
   # 容器正文的 gzip 编解码（vault_container 使用）。
