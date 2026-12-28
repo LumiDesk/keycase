@@ -212,7 +212,7 @@ verifying it on a device. The full process is in
 
 ## Project status
 
-Current release: **1.2.6**.
+Current release: **1.2.7**.
 
 Only Android is supported. The vault payload is `schemaVersion 2`. The
 `android/` directory is the sole delivery target;
