@@ -33,6 +33,13 @@ void main() {
     expect(find.text('内容'), findsOneWidget);
   });
 
+  testWidgets('卡片内分隔线与行左右留白对齐', (tester) async {
+    await tester.pumpWidget(host(const KcRowDivider()));
+    final divider = tester.widget<Divider>(find.byType(Divider));
+    expect(divider.indent, 14);
+    expect(divider.endIndent, 14);
+  });
+
   testWidgets('详情行点击复制回调生效', (tester) async {
     var copied = false;
     await tester.pumpWidget(

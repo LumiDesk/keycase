@@ -121,9 +121,9 @@ class KcSwitchRow extends StatelessWidget {
   }
 }
 
-/// 卡片内的分组分隔线：整行穿过图标下方。
+/// 卡片内的分组分隔线：左右留白与行内容对齐，穿过图标下方。
 class KcRowDivider extends StatelessWidget {
-  const KcRowDivider({super.key, this.indent = 58});
+  const KcRowDivider({super.key, this.indent = 14});
 
   final double indent;
 
