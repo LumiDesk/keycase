@@ -2,9 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:keycase/app/keycase_controller.dart';
 import 'package:keycase/app/models/models.dart';
+import 'package:keycase/pages/app_shell.dart';
 import 'package:keycase/pages/detail_page.dart';
 import 'package:keycase/pages/editor_page.dart';
 import 'package:keycase/pages/home_page.dart';
+import 'package:keycase/pages/nav_tabs_settings_page.dart';
 import 'package:keycase/pages/settings_page.dart';
 import 'package:keycase/pages/settings_sections.dart';
 import 'package:keycase/pages/webdav_restore_page.dart';
@@ -56,6 +58,7 @@ void main() {
       const AboutSettingsPage(),
       const WebDavSettingsPage(),
       const WebDavRestorePage(),
+      const NavTabsSettingsPage(),
     ]) {
       await tester.pumpWidget(kcTestApp(controller: controller, home: page));
       await tester.pumpAndSettle();
@@ -76,6 +79,26 @@ void main() {
     );
     expect(tester.takeException(), isNull);
     await disposeTestController(tester, controller);
+  });
+
+  testWidgets('悬浮导航主壳在 360dp + 2x 字号下不溢出', (tester) async {
+    final test = makeController(
+      preferences: const AppPreferences(navBarStyle: NavBarStyle.floating),
+    );
+    await test.controller.bootstrap();
+    await test.controller.unlock('pw');
+    tester.view.physicalSize = const Size(360, 800);
+    tester.view.devicePixelRatio = 1;
+    tester.platformDispatcher.textScaleFactorTestValue = 2;
+    addTearDown(tester.view.resetPhysicalSize);
+    addTearDown(tester.view.resetDevicePixelRatio);
+    addTearDown(tester.platformDispatcher.clearTextScaleFactorTestValue);
+    await tester.pumpWidget(
+      kcTestApp(controller: test.controller, home: const AppShell()),
+    );
+    await tester.pumpAndSettle();
+    expect(tester.takeException(), isNull);
+    await disposeTestController(tester, test.controller);
   });
 
   testWidgets('登录项详情页在 360dp + 2x 字号下不溢出', (tester) async {

@@ -339,7 +339,43 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAppearance => '外观';
 
   @override
-  String get settingsAppearanceDesc => '显示模式、主题色与语言';
+  String get settingsAppearanceDesc => '显示模式、主题色、语言与导航栏';
+
+  @override
+  String get settingsGeneral => '全局';
+
+  @override
+  String get settingsBottomNav => '底部导航栏';
+
+  @override
+  String get settingsNavStyle => '导航栏样式';
+
+  @override
+  String get settingsNavStyleDesc => '标准贴合底部，悬浮为独立圆角条';
+
+  @override
+  String get navStyleStandard => '标准';
+
+  @override
+  String get navStyleFloating => '悬浮';
+
+  @override
+  String get settingsNavTabs => '页签';
+
+  @override
+  String get settingsNavTabsDesc => '调整顺序与显示';
+
+  @override
+  String get navTabsTitle => '页签';
+
+  @override
+  String get navTabsHint => '拖动右侧手柄调整顺序，关闭不需要的页签。';
+
+  @override
+  String get navTabsSettingsLast => '设置页签始终排在最后';
+
+  @override
+  String get navTabDragHandle => '拖动排序';
 
   @override
   String get settingsTheme => '显示模式';

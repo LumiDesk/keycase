@@ -61,7 +61,7 @@ configure.
 | **Imports** | Aegis JSON exports (plain or password-encrypted), Google Authenticator migration links, KeyCase backups |
 | **Backups** | Encrypted `.kcbak` export/import; up to 10 automatic snapshots in a SAF folder you choose; optional WebDAV upload, automatic upload while unlocked, remote backup history, and restore from Settings or the lock/create screen |
 | **Cleanup** | Trash with restore and purge, security center for weak/reused/stale passwords |
-| **Appearance** | System/light/dark, five accent presets, custom HSV color, Chinese/English |
+| **Appearance** | System/light/dark, five accent presets, custom HSV color, Chinese/English; bottom navigation with reorderable, hideable tabs (Settings always comes last) and standard/floating styles |
 | **Settings** | Category pages for appearance, security, tokens, data and backup (including WebDAV), and about |
 | **Updates** | Manual "check for updates" against GitHub Releases; no background polling |
 

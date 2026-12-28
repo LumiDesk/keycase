@@ -14,10 +14,11 @@ import '../common_widgets.dart';
 import '../l10n/app_localizations.dart';
 import 'change_password_dialog.dart';
 import 'color_picker_sheet.dart';
+import 'nav_tabs_settings_page.dart';
 import 'sheets.dart';
 import 'webdav_settings_page.dart';
 
-/// 外观设置：显示模式、主题色与语言。
+/// 外观设置：全局（显示模式、主题色与语言）与底部导航栏。
 class AppearanceSettingsPage extends StatelessWidget {
   const AppearanceSettingsPage({super.key});
 
@@ -30,7 +31,7 @@ class AppearanceSettingsPage extends StatelessWidget {
     return KcSettingsSubpage(
       title: l10n.settingsAppearance,
       children: <Widget>[
-        const SizedBox(height: 8),
+        KcSectionLabel(l10n.settingsGeneral),
         _settingsCard(<Widget>[
           KcMenuRow<ThemeModePreference>(
             icon: Icons.dark_mode_outlined,
@@ -82,6 +83,35 @@ class AppearanceSettingsPage extends StatelessWidget {
             keyPrefix: 'settings_language',
             onSelected: (value) => controller.updatePreferencesWith(
               (current) => current.copyWith(languageCode: value),
+            ),
+          ),
+        ]),
+        KcSectionLabel(l10n.settingsBottomNav),
+        _settingsCard(<Widget>[
+          KcMenuRow<NavBarStyle>(
+            icon: Icons.style_outlined,
+            title: l10n.settingsNavStyle,
+            subtitle: l10n.settingsNavStyleDesc,
+            value: _navBarStyleLabel(preferences.navBarStyle, l10n),
+            values: NavBarStyle.values,
+            selected: preferences.navBarStyle,
+            idOf: (value) => value.name,
+            labelOf: (value) => _navBarStyleLabel(value, l10n),
+            keyPrefix: 'settings_nav_style',
+            onSelected: (value) => controller.updatePreferencesWith(
+              (current) => current.copyWith(navBarStyle: value),
+            ),
+          ),
+          const KcRowDivider(),
+          KcSettingsRow(
+            key: const ValueKey<String>('settings_open_nav_tabs'),
+            icon: Icons.swap_vert_rounded,
+            title: l10n.settingsNavTabs,
+            subtitle: l10n.settingsNavTabsDesc,
+            onTap: () => Navigator.of(context).push(
+              MaterialPageRoute<void>(
+                builder: (_) => const NavTabsSettingsPage(),
+              ),
             ),
           ),
         ]),
@@ -658,6 +688,12 @@ String _themeLabel(ThemeModePreference mode, AppLocalizations l10n) =>
       ThemeModePreference.system => l10n.themeSystem,
       ThemeModePreference.light => l10n.themeLight,
       ThemeModePreference.dark => l10n.themeDark,
+    };
+
+String _navBarStyleLabel(NavBarStyle style, AppLocalizations l10n) =>
+    switch (style) {
+      NavBarStyle.standard => l10n.navStyleStandard,
+      NavBarStyle.floating => l10n.navStyleFloating,
     };
 
 String _accentValue(AppPreferences preferences) {

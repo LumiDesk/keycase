@@ -35,6 +35,7 @@ const double kcRadiusSm = 8;
 const double kcRadiusMd = 12;
 const double kcRadiusLg = 16;
 const double kcRadiusXl = 24;
+const double kcRadiusPill = 32;
 const double kcHeaderHeight = 56;
 const double kcPageMaxWidth = 440;
 
@@ -243,12 +244,15 @@ ThemeData buildKeyCaseTheme({
       ),
     ),
     switchTheme: SwitchThemeData(
-      thumbColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? switchThumb : null,
-      ),
-      trackColor: WidgetStateProperty.resolveWith(
-        (states) => states.contains(WidgetState.selected) ? switchTrack : null,
-      ),
+      // 禁用态交给 Material 默认配色，避免不可操作的开关看起来仍处于启用态。
+      thumbColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.disabled)) return null;
+        return states.contains(WidgetState.selected) ? switchThumb : null;
+      }),
+      trackColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.disabled)) return null;
+        return states.contains(WidgetState.selected) ? switchTrack : null;
+      }),
     ),
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
@@ -312,6 +316,38 @@ ThemeData buildKeyCaseTheme({
 
   return base.copyWith(
     textTheme: textTheme,
+    navigationBarTheme: NavigationBarThemeData(
+      indicatorColor: colorScheme.primary.withValues(alpha: 0.12),
+      iconTheme: WidgetStateProperty.resolveWith((states) {
+        return IconThemeData(
+          size: 24,
+          color: states.contains(WidgetState.selected)
+              ? colorScheme.primary
+              : colorScheme.onSurface.withValues(alpha: 0.72),
+        );
+      }),
+      labelTextStyle: WidgetStateProperty.resolveWith((states) {
+        final selected = states.contains(WidgetState.selected);
+        return kcFontWeightStyle(
+          selected ? FontWeight.w600 : FontWeight.w500,
+          base: textTheme.labelMedium?.copyWith(
+            color: selected
+                ? colorScheme.primary
+                : colorScheme.onSurface.withValues(alpha: 0.72),
+          ),
+        );
+      }),
+      overlayColor: WidgetStateProperty.resolveWith((states) {
+        if (states.contains(WidgetState.pressed)) {
+          return colorScheme.primary.withValues(alpha: 0.10);
+        }
+        if (states.contains(WidgetState.hovered) ||
+            states.contains(WidgetState.focused)) {
+          return colorScheme.primary.withValues(alpha: 0.06);
+        }
+        return null;
+      }),
+    ),
     extensions: <ThemeExtension<dynamic>>[
       AnchoredMenuThemeData(
         surfaceColor: kcElevatedSurfaceColor(brightness),

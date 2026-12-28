@@ -755,8 +755,80 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceDesc.
   ///
   /// In zh, this message translates to:
-  /// **'显示模式、主题色与语言'**
+  /// **'显示模式、主题色、语言与导航栏'**
   String get settingsAppearanceDesc;
+
+  /// No description provided for @settingsGeneral.
+  ///
+  /// In zh, this message translates to:
+  /// **'全局'**
+  String get settingsGeneral;
+
+  /// No description provided for @settingsBottomNav.
+  ///
+  /// In zh, this message translates to:
+  /// **'底部导航栏'**
+  String get settingsBottomNav;
+
+  /// No description provided for @settingsNavStyle.
+  ///
+  /// In zh, this message translates to:
+  /// **'导航栏样式'**
+  String get settingsNavStyle;
+
+  /// No description provided for @settingsNavStyleDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'标准贴合底部，悬浮为独立圆角条'**
+  String get settingsNavStyleDesc;
+
+  /// No description provided for @navStyleStandard.
+  ///
+  /// In zh, this message translates to:
+  /// **'标准'**
+  String get navStyleStandard;
+
+  /// No description provided for @navStyleFloating.
+  ///
+  /// In zh, this message translates to:
+  /// **'悬浮'**
+  String get navStyleFloating;
+
+  /// No description provided for @settingsNavTabs.
+  ///
+  /// In zh, this message translates to:
+  /// **'页签'**
+  String get settingsNavTabs;
+
+  /// No description provided for @settingsNavTabsDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'调整顺序与显示'**
+  String get settingsNavTabsDesc;
+
+  /// No description provided for @navTabsTitle.
+  ///
+  /// In zh, this message translates to:
+  /// **'页签'**
+  String get navTabsTitle;
+
+  /// No description provided for @navTabsHint.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动右侧手柄调整顺序，关闭不需要的页签。'**
+  String get navTabsHint;
+
+  /// No description provided for @navTabsSettingsLast.
+  ///
+  /// In zh, this message translates to:
+  /// **'设置页签始终排在最后'**
+  String get navTabsSettingsLast;
+
+  /// No description provided for @navTabDragHandle.
+  ///
+  /// In zh, this message translates to:
+  /// **'拖动排序'**
+  String get navTabDragHandle;
 
   /// No description provided for @settingsTheme.
   ///

@@ -89,4 +89,66 @@ void main() {
       }
     }
   });
+
+  test('禁用开关不套用启用态配色', () {
+    const disabledSelected = <WidgetState>{
+      WidgetState.disabled,
+      WidgetState.selected,
+    };
+    for (final brightness in Brightness.values) {
+      final theme = buildKeyCaseTheme(
+        brightness: brightness,
+        preferences: const AppPreferences(),
+      );
+      expect(theme.switchTheme.thumbColor?.resolve(disabledSelected), isNull);
+      expect(theme.switchTheme.trackColor?.resolve(disabledSelected), isNull);
+    }
+  });
+
+  test('底部导航选中态跟随主题主色，未选中态使用次级文字令牌', () {
+    const selected = <WidgetState>{WidgetState.selected};
+    const unselected = <WidgetState>{};
+    for (final brightness in Brightness.values) {
+      for (var i = 0; i < kcAccentPresets.length; i++) {
+        final theme = buildKeyCaseTheme(
+          brightness: brightness,
+          preferences: AppPreferences(
+            colorMode: ThemeColorMode.preset,
+            presetIndex: i,
+          ),
+        );
+        final navigation = theme.navigationBarTheme;
+        final secondary = theme.colorScheme.onSurface.withValues(alpha: 0.72);
+        expect(
+          navigation.iconTheme?.resolve(selected)?.color,
+          theme.colorScheme.primary,
+        );
+        expect(
+          navigation.labelTextStyle?.resolve(selected)?.color,
+          theme.colorScheme.primary,
+        );
+        expect(
+          navigation.indicatorColor,
+          theme.colorScheme.primary.withValues(alpha: 0.12),
+        );
+        expect(navigation.iconTheme?.resolve(unselected)?.color, secondary);
+        expect(
+          navigation.labelTextStyle?.resolve(unselected)?.color,
+          secondary,
+        );
+      }
+    }
+    final first = buildKeyCaseTheme(
+      brightness: Brightness.light,
+      preferences: const AppPreferences(presetIndex: 0),
+    );
+    final second = buildKeyCaseTheme(
+      brightness: Brightness.light,
+      preferences: const AppPreferences(presetIndex: 2),
+    );
+    expect(
+      first.navigationBarTheme.iconTheme?.resolve(selected)?.color,
+      isNot(second.navigationBarTheme.iconTheme?.resolve(selected)?.color),
+    );
+  });
 }

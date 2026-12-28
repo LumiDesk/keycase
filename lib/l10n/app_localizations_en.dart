@@ -350,7 +350,45 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAppearanceDesc =>
-      'Display mode, accent color, and language';
+      'Display mode, accent color, language, and navigation';
+
+  @override
+  String get settingsGeneral => 'General';
+
+  @override
+  String get settingsBottomNav => 'Bottom navigation';
+
+  @override
+  String get settingsNavStyle => 'Navigation style';
+
+  @override
+  String get settingsNavStyleDesc =>
+      'Standard sits at the bottom; Floating is a detached rounded bar';
+
+  @override
+  String get navStyleStandard => 'Standard';
+
+  @override
+  String get navStyleFloating => 'Floating';
+
+  @override
+  String get settingsNavTabs => 'Tabs';
+
+  @override
+  String get settingsNavTabsDesc => 'Reorder and show or hide tabs';
+
+  @override
+  String get navTabsTitle => 'Tabs';
+
+  @override
+  String get navTabsHint =>
+      'Drag the handle on the right to reorder, and turn off tabs you don\'t need.';
+
+  @override
+  String get navTabsSettingsLast => 'Settings always comes last';
+
+  @override
+  String get navTabDragHandle => 'Drag to reorder';
 
   @override
   String get settingsTheme => 'Display mode';

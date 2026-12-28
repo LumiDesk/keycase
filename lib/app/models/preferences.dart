@@ -15,6 +15,64 @@ enum CodeGrouping { auto, three, four, none }
 /// 验证码换码动效：关闭（直接替换）、飘散、滚动。
 enum CodeAnimation { off, dust, roll }
 
+/// 底部导航栏样式：贴合底部，或悬浮胶囊。
+enum NavBarStyle { standard, floating }
+
+/// 底部导航页签；设置页签始终可见。
+enum NavTab { home, logins, tokens, settings }
+
+/// 默认页签顺序：首页、登录项、令牌、设置。
+const List<NavTab> kcDefaultNavTabs = <NavTab>[
+  NavTab.home,
+  NavTab.logins,
+  NavTab.tokens,
+  NavTab.settings,
+];
+
+/// 整理页签顺序：补齐缺失项、去重，并把设置页签固定在最后。
+List<NavTab> normalizeNavTabOrder(Iterable<NavTab> order) {
+  final result = <NavTab>[];
+  for (final tab in order) {
+    if (tab == NavTab.settings) continue;
+    if (!result.contains(tab)) result.add(tab);
+  }
+  for (final tab in NavTab.values) {
+    if (tab != NavTab.settings && !result.contains(tab)) result.add(tab);
+  }
+  result.add(NavTab.settings);
+  return List<NavTab>.unmodifiable(result);
+}
+
+/// 过滤掉不可关闭的设置页签。
+List<NavTab> normalizeHiddenNavTabs(Iterable<NavTab> hidden) {
+  return List<NavTab>.unmodifiable(
+    NavTab.values.where(
+      (tab) => tab != NavTab.settings && hidden.contains(tab),
+    ),
+  );
+}
+
+/// 把 [oldIndex] 处的页签移到最终位置 [newIndex]（onReorderItem 的索引语义）。
+List<NavTab> reorderNavTabs(List<NavTab> order, int oldIndex, int newIndex) {
+  final next = List<NavTab>.of(normalizeNavTabOrder(order));
+  if (oldIndex < 0 || oldIndex >= next.length) return next;
+  final target = newIndex.clamp(0, next.length - 1);
+  final moved = next.removeAt(oldIndex);
+  next.insert(target, moved);
+  return normalizeNavTabOrder(next);
+}
+
+/// 当前显示在底部导航栏中的页签（按用户顺序），设置始终保留。
+List<NavTab> visibleNavTabs(AppPreferences preferences) {
+  final hidden = preferences.hiddenNavTabs.toSet();
+  final visible = <NavTab>[
+    for (final tab in normalizeNavTabOrder(preferences.navTabOrder))
+      if (tab == NavTab.settings || !hidden.contains(tab)) tab,
+  ];
+  if (!visible.contains(NavTab.settings)) visible.add(NavTab.settings);
+  return List<NavTab>.unmodifiable(visible);
+}
+
 class AppPreferences {
   const AppPreferences({
     this.themeMode = ThemeModePreference.system,
@@ -28,6 +86,9 @@ class AppPreferences {
     this.autoLockSeconds = 0,
     this.codeGrouping = CodeGrouping.auto,
     this.codeAnimation = CodeAnimation.dust,
+    this.navBarStyle = NavBarStyle.standard,
+    this.navTabOrder = kcDefaultNavTabs,
+    this.hiddenNavTabs = const <NavTab>[],
     this.languageCode = '',
     this.biometricEnabled = false,
     this.autoSnapshot = false,
@@ -64,6 +125,15 @@ class AppPreferences {
 
   /// 换码时的数字过渡效果，见 [CodeAnimation]。
   final CodeAnimation codeAnimation;
+
+  /// 底部导航栏样式。
+  final NavBarStyle navBarStyle;
+
+  /// 页签顺序（含被关闭的页签，保证重新打开时回到原位置）。
+  final List<NavTab> navTabOrder;
+
+  /// 已关闭的页签；设置页签固定排在最后且不可关闭。
+  final List<NavTab> hiddenNavTabs;
 
   /// 空串 = 跟随系统语言；否则是 zh / en。
   final String languageCode;
@@ -106,6 +176,9 @@ class AppPreferences {
     int? autoLockSeconds,
     CodeGrouping? codeGrouping,
     CodeAnimation? codeAnimation,
+    NavBarStyle? navBarStyle,
+    List<NavTab>? navTabOrder,
+    List<NavTab>? hiddenNavTabs,
     String? languageCode,
     bool? biometricEnabled,
     bool? autoSnapshot,
@@ -132,6 +205,11 @@ class AppPreferences {
       autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
       codeGrouping: codeGrouping ?? this.codeGrouping,
       codeAnimation: codeAnimation ?? this.codeAnimation,
+      navBarStyle: navBarStyle ?? this.navBarStyle,
+      navTabOrder: normalizeNavTabOrder(navTabOrder ?? this.navTabOrder),
+      hiddenNavTabs: normalizeHiddenNavTabs(
+        hiddenNavTabs ?? this.hiddenNavTabs,
+      ),
       languageCode: languageCode ?? this.languageCode,
       biometricEnabled: biometricEnabled ?? this.biometricEnabled,
       autoSnapshot: autoSnapshot ?? this.autoSnapshot,
@@ -160,6 +238,13 @@ class AppPreferences {
     'autoLockSeconds': autoLockSeconds,
     'codeGrouping': codeGrouping.name,
     'codeAnimation': codeAnimation.name,
+    'navBarStyle': navBarStyle.name,
+    'navTabOrder': <String>[
+      for (final tab in normalizeNavTabOrder(navTabOrder)) tab.name,
+    ],
+    'hiddenNavTabs': <String>[
+      for (final tab in normalizeHiddenNavTabs(hiddenNavTabs)) tab.name,
+    ],
     'languageCode': languageCode,
     'biometricEnabled': biometricEnabled,
     'autoSnapshot': autoSnapshot,
@@ -205,6 +290,13 @@ class AppPreferences {
         json['codeAnimation'],
         CodeAnimation.dust,
       ),
+      navBarStyle: _enumValue(
+        NavBarStyle.values,
+        json['navBarStyle'],
+        NavBarStyle.standard,
+      ),
+      navTabOrder: _navTabOrderValue(json['navTabOrder']),
+      hiddenNavTabs: _hiddenNavTabsValue(json['hiddenNavTabs']),
       languageCode: _stringValue(json['languageCode'], ''),
       biometricEnabled: _boolValue(json['biometricEnabled'], false),
       autoSnapshot: _boolValue(json['autoSnapshot'], false),
@@ -244,4 +336,29 @@ int _autoLockValue(Object? raw) {
     return value;
   }
   return 0;
+}
+
+List<NavTab> _navTabOrderValue(Object? raw) {
+  if (raw is! List) return kcDefaultNavTabs;
+  final order = <NavTab>[];
+  for (final item in raw) {
+    if (item is! String) continue;
+    for (final tab in NavTab.values) {
+      if (tab.name == item) order.add(tab);
+    }
+  }
+  return normalizeNavTabOrder(order);
+}
+
+List<NavTab> _hiddenNavTabsValue(Object? raw) {
+  final hidden = <NavTab>[];
+  if (raw is List) {
+    for (final item in raw) {
+      if (item is! String) continue;
+      for (final tab in NavTab.values) {
+        if (tab.name == item) hidden.add(tab);
+      }
+    }
+  }
+  return normalizeHiddenNavTabs(hidden);
 }

@@ -26,7 +26,7 @@ KeyCase 只交付 Android，权威数据是应用私有目录里的单个加密�
 | 生物识别 | `lib/app/platform/biometric_auth.dart`（local_auth） |
 | 图标 | `lib/app/icons/`（`icon_packs.dart` 多包注册表、SVG 文本缓存、品牌匹配、许可证登记） |
 | 更新检查 | `lib/app/update/update_checker.dart` |
-| 页面 | `lib/pages/`；共用弹层入口在 `pages/sheets.dart`；设置首页与二级页分别在 `settings_page.dart`、`settings_sections.dart`；WebDAV 设置/配置/恢复在 `webdav_settings_page.dart`、`webdav_config_dialog.dart`、`webdav_restore_page.dart` |
+| 页面 | `lib/pages/`；共用弹层入口在 `pages/sheets.dart`；设置首页与二级页分别在 `settings_page.dart`、`settings_sections.dart`；底部导航页签设置页在 `nav_tabs_settings_page.dart`；WebDAV 设置/配置/恢复在 `webdav_settings_page.dart`、`webdav_config_dialog.dart`、`webdav_restore_page.dart` |
 | 设计令牌与字体 | `lib/app/app_theme.dart`、`lib/app/app_typography.dart`（系统界面字体、验证码专用 JetBrains Mono 子集与许可证登记） |
 | 轻反馈 | `lib/app/feedback.dart` |
 | 日志 | `lib/app/logging/app_logger.dart` |

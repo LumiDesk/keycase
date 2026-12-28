@@ -31,6 +31,14 @@ void main() {
         autoLockSeconds: 60,
         codeGrouping: CodeGrouping.four,
         codeAnimation: CodeAnimation.roll,
+        navBarStyle: NavBarStyle.floating,
+        navTabOrder: <NavTab>[
+          NavTab.tokens,
+          NavTab.home,
+          NavTab.logins,
+          NavTab.settings,
+        ],
+        hiddenNavTabs: <NavTab>[NavTab.home, NavTab.logins],
         languageCode: 'en',
         biometricEnabled: true,
         autoSnapshot: true,
@@ -59,6 +67,14 @@ void main() {
       expect(restored.autoLockSeconds, 60);
       expect(restored.codeGrouping, CodeGrouping.four);
       expect(restored.codeAnimation, CodeAnimation.roll);
+      expect(restored.navBarStyle, NavBarStyle.floating);
+      expect(restored.navTabOrder, <NavTab>[
+        NavTab.tokens,
+        NavTab.home,
+        NavTab.logins,
+        NavTab.settings,
+      ]);
+      expect(restored.hiddenNavTabs, <NavTab>[NavTab.home, NavTab.logins]);
       expect(restored.languageCode, 'en');
       expect(restored.biometricEnabled, isTrue);
       expect(restored.autoSnapshot, isTrue);
@@ -117,6 +133,89 @@ void main() {
       expect(restored.webdavPending, isFalse);
       expect(restored.webdavBackupScope, '');
       expect(restored.webdavLastError, '');
+    });
+
+    test('页签偏好容错，设置固定在最后且不可隐藏', () {
+      const defaults = AppPreferences();
+      expect(defaults.navBarStyle, NavBarStyle.standard);
+      expect(defaults.navTabOrder, kcDefaultNavTabs);
+      expect(defaults.hiddenNavTabs, isEmpty);
+
+      final restored = AppPreferences.fromJson(<String, Object?>{
+        'navBarStyle': 'unknown',
+        'navTabOrder': <Object?>['tokens', 'tokens', 'bogus', 42],
+        'hiddenNavTabs': <Object?>['settings', 'home', 'home', true],
+      });
+      expect(restored.navBarStyle, NavBarStyle.standard);
+      expect(restored.navTabOrder, <NavTab>[
+        NavTab.tokens,
+        NavTab.home,
+        NavTab.logins,
+        NavTab.settings,
+      ]);
+      expect(restored.hiddenNavTabs, <NavTab>[NavTab.home]);
+      expect(visibleNavTabs(restored), <NavTab>[
+        NavTab.tokens,
+        NavTab.logins,
+        NavTab.settings,
+      ]);
+
+      final invalid = AppPreferences.fromJson(<String, Object?>{
+        'navTabOrder': 'home',
+        'hiddenNavTabs': 'home',
+      });
+      expect(invalid.navTabOrder, kcDefaultNavTabs);
+      expect(invalid.hiddenNavTabs, isEmpty);
+
+      final copied = defaults.copyWith(
+        hiddenNavTabs: <NavTab>[NavTab.settings, NavTab.tokens, NavTab.tokens],
+      );
+      expect(copied.hiddenNavTabs, <NavTab>[NavTab.tokens]);
+
+      final settingsFirst = AppPreferences.fromJson(<String, Object?>{
+        'navTabOrder': <Object?>['settings', 'tokens', 'logins', 'home'],
+      });
+      expect(settingsFirst.navTabOrder, <NavTab>[
+        NavTab.tokens,
+        NavTab.logins,
+        NavTab.home,
+        NavTab.settings,
+      ]);
+      expect(
+        normalizeNavTabOrder(<NavTab>[NavTab.settings, NavTab.tokens]),
+        <NavTab>[NavTab.tokens, NavTab.home, NavTab.logins, NavTab.settings],
+      );
+    });
+
+    test('页签排序按 onReorderItem 的最终索引移动，设置固定在最后', () {
+      expect(reorderNavTabs(kcDefaultNavTabs, 0, 2), <NavTab>[
+        NavTab.logins,
+        NavTab.tokens,
+        NavTab.home,
+        NavTab.settings,
+      ]);
+      expect(reorderNavTabs(kcDefaultNavTabs, 2, 0), <NavTab>[
+        NavTab.tokens,
+        NavTab.home,
+        NavTab.logins,
+        NavTab.settings,
+      ]);
+      expect(reorderNavTabs(kcDefaultNavTabs, 1, 1), kcDefaultNavTabs);
+      expect(reorderNavTabs(kcDefaultNavTabs, 0, 99), <NavTab>[
+        NavTab.logins,
+        NavTab.tokens,
+        NavTab.home,
+        NavTab.settings,
+      ]);
+      expect(reorderNavTabs(kcDefaultNavTabs, 9, 0), kcDefaultNavTabs);
+      expect(
+        reorderNavTabs(
+          <NavTab>[NavTab.settings, NavTab.tokens, NavTab.tokens],
+          0,
+          1,
+        ),
+        <NavTab>[NavTab.home, NavTab.tokens, NavTab.logins, NavTab.settings],
+      );
     });
   });
 

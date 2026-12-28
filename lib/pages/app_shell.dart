@@ -3,7 +3,9 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../app/app_theme.dart';
 import '../app/feedback.dart';
+import '../app/keycase_controller.dart';
 import '../app/keycase_scope.dart';
 import '../app/models/models.dart';
 import '../common_widgets.dart';
@@ -18,7 +20,7 @@ import 'security_page.dart';
 import 'settings_page.dart';
 import 'trash_page.dart';
 
-/// 已解锁后的主壳：四个根页面 + 底部导航。
+/// 已解锁后的主壳：根页面 + 可自定义的底部导航。
 class AppShell extends StatefulWidget {
   const AppShell({super.key});
 
@@ -27,14 +29,34 @@ class AppShell extends StatefulWidget {
 }
 
 class _AppShellState extends State<AppShell> {
-  final PageController _pages = PageController();
-  int _index = 0;
+  PageController _pages = PageController();
+  NavTab _selectedTab = NavTab.home;
+  List<NavTab> _tabs = kcDefaultNavTabs;
+  String? _tabsSignature;
   bool _tokenDialOpen = false;
   int? _programmaticTarget;
 
   /// 首页第一次返回后的退出确认窗口；窗口内再次返回才退出应用。
   bool _exitArmed = false;
   Timer? _exitArmTimer;
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    final tabs = visibleNavTabs(KeyCaseScope.of(context).preferences);
+    final signature = tabs.map((tab) => tab.name).join(',');
+    if (signature == _tabsSignature) return;
+    _tabsSignature = signature;
+    _tabs = tabs;
+    if (!tabs.contains(_selectedTab)) {
+      _selectedTab = tabs.first;
+      _tokenDialOpen = false;
+    }
+    final oldPages = _pages;
+    _pages = PageController(initialPage: tabs.indexOf(_selectedTab));
+    _programmaticTarget = null;
+    WidgetsBinding.instance.addPostFrameCallback((_) => oldPages.dispose());
+  }
 
   @override
   void dispose() {
@@ -49,10 +71,12 @@ class _AppShellState extends State<AppShell> {
     _exitArmed = false;
   }
 
-  void _goTo(int index) {
+  void _goToTab(NavTab tab) {
     _resetExitArm();
+    final index = _tabs.indexOf(tab);
+    if (index < 0) return;
     setState(() {
-      _index = index;
+      _selectedTab = tab;
       _tokenDialOpen = false;
     });
     _programmaticTarget = index;
@@ -83,9 +107,9 @@ class _AppShellState extends State<AppShell> {
       _closeTokenDial();
       return;
     }
-    if (_index != 0) {
+    if (_tabs.contains(NavTab.home) && _selectedTab != NavTab.home) {
       _resetExitArm();
-      _goTo(0);
+      _goToTab(NavTab.home);
       return;
     }
     if (_exitArmed) {
@@ -156,6 +180,7 @@ class _AppShellState extends State<AppShell> {
   Widget build(BuildContext context) {
     final controller = KeyCaseScope.of(context);
     final l10n = AppLocalizations.of(context);
+    final navBarStyle = controller.preferences.navBarStyle;
 
     return PopScope<Object?>(
       canPop: false,
@@ -164,6 +189,7 @@ class _AppShellState extends State<AppShell> {
         body: Stack(
           children: <Widget>[
             PageView(
+              key: ValueKey<String>('shell_pages_${_tabsSignature ?? ''}'),
               controller: _pages,
               onPageChanged: (index) {
                 if (_programmaticTarget != null &&
@@ -172,31 +198,14 @@ class _AppShellState extends State<AppShell> {
                 }
                 _programmaticTarget = null;
                 _resetExitArm();
+                if (index < 0 || index >= _tabs.length) return;
                 setState(() {
-                  _index = index;
+                  _selectedTab = _tabs[index];
                   _tokenDialOpen = false;
                 });
               },
               children: <Widget>[
-                HomePage(
-                  onOpenItem: _openItem,
-                  onOpenSearch: _openSearch,
-                  onOpenSecurity: _openSecurity,
-                  onBrowseLogins: () => _openEditor(),
-                ),
-                LoginsPage(onOpenItem: _openItem, onAdd: _openEditor),
-                TokensPage(
-                  onOpenItem: _openItem,
-                  onAdd: _openManualToken,
-                  onScan: _openTokenScan,
-                ),
-                SettingsPage(
-                  onLock: controller.lock,
-                  onOpenTrash: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const TrashPage()),
-                  ),
-                  onOpenSecurity: _openSecurity,
-                ),
+                for (final tab in _tabs) _pageFor(tab, controller),
               ],
             ),
             if (_tokenDialOpen)
@@ -209,15 +218,15 @@ class _AppShellState extends State<AppShell> {
               ),
           ],
         ),
-        floatingActionButton: switch (_index) {
-          1 => FloatingActionButton(
+        floatingActionButton: switch (_selectedTab) {
+          NavTab.logins => FloatingActionButton(
             key: const ValueKey<String>('login_add_fab'),
             heroTag: 'login_add_fab',
             onPressed: () => _openEditor(),
             tooltip: l10n.editorNewLogin,
             child: const Icon(Icons.add_rounded),
           ),
-          2 => KcSpeedDial(
+          NavTab.tokens => KcSpeedDial(
             expanded: _tokenDialOpen,
             onToggle: () => setState(() => _tokenDialOpen = !_tokenDialOpen),
             tooltip: l10n.editorNewToken,
@@ -239,14 +248,40 @@ class _AppShellState extends State<AppShell> {
           ),
           _ => null,
         },
-        bottomNavigationBar: _buildNav(l10n),
+        bottomNavigationBar: navBarStyle == NavBarStyle.floating
+            ? _buildFloatingNav(l10n)
+            : _buildNav(l10n),
       ),
     );
+  }
+
+  Widget _pageFor(NavTab tab, KeyCaseController controller) {
+    return switch (tab) {
+      NavTab.home => HomePage(
+        onOpenItem: _openItem,
+        onOpenSearch: _openSearch,
+        onOpenSecurity: _openSecurity,
+        onBrowseLogins: () => _openEditor(),
+      ),
+      NavTab.logins => LoginsPage(onOpenItem: _openItem, onAdd: _openEditor),
+      NavTab.tokens => TokensPage(
+        onOpenItem: _openItem,
+        onAdd: _openManualToken,
+        onScan: _openTokenScan,
+      ),
+      NavTab.settings => SettingsPage(
+        onLock: controller.lock,
+        onOpenTrash: () => Navigator.of(context)
+            .push(MaterialPageRoute<void>(builder: (_) => const TrashPage())),
+        onOpenSecurity: _openSecurity,
+      ),
+    };
   }
 
   Widget _buildNav(AppLocalizations l10n) {
     final theme = Theme.of(context);
     return DecoratedBox(
+      key: const ValueKey<String>('standard_nav_bar'),
       decoration: BoxDecoration(
         color: theme.colorScheme.surface,
         border: Border(
@@ -255,54 +290,85 @@ class _AppShellState extends State<AppShell> {
           ),
         ),
       ),
-      child: NavigationBar(
-        height: 64,
-        backgroundColor: theme.colorScheme.surface,
-        surfaceTintColor: Colors.transparent,
-        indicatorColor: theme.colorScheme.primary.withValues(alpha: 0.12),
-        selectedIndex: _index,
-        onDestinationSelected: _goTo,
-        destinations: <Widget>[
-          _destination(
-            Icons.home_outlined,
-            Icons.home_rounded,
-            l10n.navHome,
-            'home',
+      child: _navigationBar(l10n),
+    );
+  }
+
+  /// 悬浮样式：脱离屏幕边缘的实色胶囊，仅显示图标与选中指示块。
+  Widget _buildFloatingNav(AppLocalizations l10n) {
+    final theme = Theme.of(context);
+    return SafeArea(
+      key: const ValueKey<String>('floating_nav_bar'),
+      top: false,
+      minimum: const EdgeInsets.fromLTRB(16, 0, 16, 8),
+      child: DecoratedBox(
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(kcRadiusPill),
+          boxShadow: <BoxShadow>[
+            BoxShadow(
+              color: theme.colorScheme.shadow.withValues(alpha: 0.22),
+              blurRadius: 18,
+              offset: const Offset(0, 6),
+            ),
+          ],
+        ),
+        child: Material(
+          color: kcElevatedSurfaceColor(theme.brightness),
+          surfaceTintColor: Colors.transparent,
+          elevation: 0,
+          shape: StadiumBorder(
+            side: BorderSide(
+              color: theme.colorScheme.onSurface.withValues(alpha: 0.08),
+            ),
           ),
-          _destination(
-            Icons.key_outlined,
-            Icons.key_rounded,
-            l10n.navLogins,
-            'logins',
-          ),
-          _destination(
-            Icons.schedule_outlined,
-            Icons.schedule_rounded,
-            l10n.navTokens,
-            'tokens',
-          ),
-          _destination(
-            Icons.settings_outlined,
-            Icons.settings_rounded,
-            l10n.navSettings,
-            'settings',
-          ),
-        ],
+          clipBehavior: Clip.antiAlias,
+          child: _navigationBar(l10n, floating: true),
+        ),
       ),
     );
   }
 
-  Widget _destination(
-    IconData icon,
-    IconData selectedIcon,
-    String label,
-    String keySuffix,
-  ) {
+  Widget _navigationBar(AppLocalizations l10n, {bool floating = false}) {
+    final theme = Theme.of(context);
+    final tabs = _tabs;
+    final selected = tabs.indexOf(_selectedTab);
+    return NavigationBar(
+      height: 64,
+      backgroundColor: floating
+          ? Colors.transparent
+          : theme.colorScheme.surface,
+      surfaceTintColor: Colors.transparent,
+      elevation: 0,
+      labelBehavior: floating
+          ? NavigationDestinationLabelBehavior.alwaysHide
+          : NavigationDestinationLabelBehavior.alwaysShow,
+      selectedIndex: selected,
+      onDestinationSelected: (index) => _goToTab(tabs[index]),
+      destinations: <Widget>[for (final tab in tabs) _destination(tab, l10n)],
+    );
+  }
+
+  Widget _destination(NavTab tab, AppLocalizations l10n) {
+    final (IconData icon, IconData selectedIcon, String label) = switch (tab) {
+      NavTab.home => (Icons.home_outlined, Icons.home_rounded, l10n.navHome),
+      NavTab.logins => (Icons.key_outlined, Icons.key_rounded, l10n.navLogins),
+      NavTab.tokens => (
+        Icons.schedule_outlined,
+        Icons.schedule_rounded,
+        l10n.navTokens,
+      ),
+      NavTab.settings => (
+        Icons.settings_outlined,
+        Icons.settings_rounded,
+        l10n.navSettings,
+      ),
+    };
     return NavigationDestination(
-      key: ValueKey<String>('nav_$keySuffix'),
+      key: ValueKey<String>('nav_${tab.name}'),
       icon: Icon(icon),
       selectedIcon: Icon(selectedIcon),
       label: label,
+      tooltip: label,
     );
   }
 }
