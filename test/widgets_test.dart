@@ -33,6 +33,13 @@ void main() {
     expect(find.text('内容'), findsOneWidget);
   });
 
+  testWidgets('卡片内分隔线与行左右留白对齐', (tester) async {
+    await tester.pumpWidget(host(const KcRowDivider()));
+    final divider = tester.widget<Divider>(find.byType(Divider));
+    expect(divider.indent, 14);
+    expect(divider.endIndent, 14);
+  });
+
   testWidgets('详情行点击复制回调生效', (tester) async {
     var copied = false;
     await tester.pumpWidget(
@@ -47,6 +54,28 @@ void main() {
     expect(find.text('talyra42'), findsOneWidget);
     await tester.tap(find.byIcon(Icons.copy_rounded));
     expect(copied, isTrue);
+  });
+
+  testWidgets('详情行无论是否带操作都保持 48 最小高度', (tester) async {
+    await tester.pumpWidget(
+      host(
+        SizedBox(
+          width: 360,
+          child: KcDetailRow(label: '账号', value: 'talyra42', onCopy: () {}),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(KcDetailRow)).height, 48);
+
+    await tester.pumpWidget(
+      host(
+        const SizedBox(
+          width: 360,
+          child: KcDetailRow(label: '账号', value: 'talyra42'),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(KcDetailRow)).height, 48);
   });
 
   testWidgets('隐藏态验证码不泄露数字', (tester) async {

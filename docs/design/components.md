@@ -52,7 +52,7 @@
 | `KcAnimatedCode` | 会做换码过渡的验证码文本；`KcCodeEffect` 决定飘散/滚动/淡入/直替 |
 | `KcHiddenOtpCode` | 按等宽验证码排版生成统一尺寸的圆形占位，只绘制几何图形，不渲染数字文本 |
 | `KcCountdownRing` | 倒计时环，最后 5 秒转警示色 |
-| `KcDetailRow` | 详情行：标签 + 值 + 复制/尾随操作（值最多两行，长文本改用 `KcTextSection`） |
+| `KcDetailRow` | 详情行：标签 + 值 + 复制/尾随操作；左右留白 14、最小高度 48（值最多两行，长文本改用 `KcTextSection`） |
 | `KcTextSection` | 分组标题 + 卡片内长文本（备注）：高度自适应、可长按选择、无复制按钮 |
 | `KcInlineError` | 表单/页面内联错误（图标 + 文本 + 语义色） |
 
@@ -62,7 +62,7 @@
 |---|---|
 | `KcSettingsRow` | 设置行：图标 + 标题/副标题 + 尾随控件或 chevron |
 | `KcSwitchRow` | 开关行（整行可点；`onChanged` 为 null 时禁用） |
-| `KcRowDivider` | 卡片内分隔线（缩进到图标下方） |
+| `KcRowDivider` | 卡片内分隔线（左右留白 14，穿过图标下方） |
 | `KcMenuRow<T>` | 静态单选行：设置页样式或 `dense` 紧凑样式，内部统一锚点菜单 |
 | `KcLabeledField` | 带外置标签的输入框；密码框自动关闭建议/纠错；多行备注传 `minLines` + `maxLines: null` 自动增高 |
 | `KcValueRow` | 卡片内「标签 + 当前值 + chevron」，用于需要自定义弹层的字段 |

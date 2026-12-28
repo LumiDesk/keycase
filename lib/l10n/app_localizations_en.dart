@@ -116,9 +116,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get homeTitle => 'Home';
 
   @override
-  String get homeSubtitle => 'Local vault · optional encrypted WebDAV backup';
-
-  @override
   String get homeOverview => 'Vault overview';
 
   @override

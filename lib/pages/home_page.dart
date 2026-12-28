@@ -86,7 +86,6 @@ class HomePage extends StatelessWidget {
           children: <Widget>[
             KcHeader(
               title: l10n.homeTitle,
-              subtitle: l10n.homeSubtitle,
               actions: <Widget>[
                 IconButton(
                   tooltip: l10n.actionSearch,

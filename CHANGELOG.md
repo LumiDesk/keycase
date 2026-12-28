@@ -2,6 +2,14 @@
 
 All notable user-visible changes are recorded here. Internal refactors, tests and docs are not.
 
+## [Unreleased]
+
+### Changed
+
+- The Home header no longer shows a subtitle line.
+- Dividers inside cards now extend beneath the leading icon instead of starting to its right.
+- Login and token detail cards now separate field rows with dividers and use more compact rows.
+
 ## [1.2.6] - 2026-12-19
 
 ### Added
