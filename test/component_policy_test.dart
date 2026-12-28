@@ -48,4 +48,18 @@ void main() {
 
     expect(hits, isEmpty, reason: '必须使用 solid_dialog 的 SolidDialog 与统一封装');
   });
+
+  test('触感统一经 KcHaptics 分派，不能绕过偏好开关', () {
+    final files = dartFiles(Directory('lib'));
+    final hits = <String>[];
+
+    for (final file in files) {
+      final source = file.readAsStringSync();
+      final path = file.path.replaceAll('\\', '/');
+      if (path == 'lib/app/haptics.dart') continue;
+      if (source.contains('HapticFeedback')) hits.add(path);
+    }
+
+    expect(hits, isEmpty, reason: '直接调用 HapticFeedback 会绕过触感开关');
+  });
 }

@@ -2,6 +2,7 @@ import 'package:anchored_menu/anchored_menu.dart';
 import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
+import '../app/haptics.dart';
 import '../app/keycase_scope.dart';
 import '../app/models/models.dart';
 import '../app/otp/otp_clock.dart';
@@ -48,9 +49,14 @@ class _LoginsPageState extends State<LoginsPage> {
                 IconButton(
                   tooltip: l10n.actionSearch,
                   icon: const Icon(Icons.search_rounded),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const SearchPage()),
-                  ),
+                  onPressed: () {
+                    KcHaptics.selection(context);
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SearchPage(),
+                      ),
+                    );
+                  },
                 ),
                 _SortMenu(
                   sort: _sort,
@@ -148,9 +154,14 @@ class _TokensPageState extends State<TokensPage> {
                 IconButton(
                   tooltip: l10n.actionSearch,
                   icon: const Icon(Icons.search_rounded),
-                  onPressed: () => Navigator.of(context).push(
-                    MaterialPageRoute<void>(builder: (_) => const SearchPage()),
-                  ),
+                  onPressed: () {
+                    KcHaptics.selection(context);
+                    Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => const SearchPage(),
+                      ),
+                    );
+                  },
                 ),
                 _SortMenu(
                   sort: _sort,
@@ -167,7 +178,10 @@ class _TokensPageState extends State<TokensPage> {
                       title: l10n.tokensEmpty,
                       description: l10n.tokensEmptyDesc,
                       action: FilledButton.icon(
-                        onPressed: widget.onScan,
+                        onPressed: () {
+                          KcHaptics.light(context);
+                          widget.onScan();
+                        },
                         icon: const Icon(
                           Icons.qr_code_scanner_rounded,
                           size: 18,
@@ -290,11 +304,17 @@ class _SortMenu extends StatelessWidget {
         ItemSort.recent => l10n.sortByRecent,
         ItemSort.favoritesFirst => l10n.sortByFavorites,
       },
-      onSelected: onChanged,
+      onSelected: (value) {
+        KcHaptics.selection(context);
+        onChanged(value);
+      },
       semanticLabel: l10n.actionSort,
       builder: (context, openMenu, menuOpen) => IconButton(
         tooltip: l10n.actionSort,
-        onPressed: openMenu,
+        onPressed: () {
+          KcHaptics.selection(context);
+          openMenu();
+        },
         isSelected: menuOpen,
         icon: const Icon(Icons.sort_rounded),
       ),

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
 
 import '../app/feedback.dart';
+import '../app/haptics.dart';
 import '../app/icons/icon_packs.dart';
 import '../app/keycase_scope.dart';
 import '../app/logging/app_logger.dart';
@@ -59,6 +60,7 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
 
   Future<void> _pickCustomImage() async {
     if (_pickingImage) return;
+    KcHaptics.selection(context);
     setState(() => _pickingImage = true);
     try {
       final controller = KeyCaseScope.read(context);
@@ -128,8 +130,10 @@ class _IconPickerSheetState extends State<_IconPickerSheet> {
                 ),
                 if (widget.current != null)
                   TextButton(
-                    onPressed: () =>
-                        Navigator.of(context).pop(const IconRef(name: '')),
+                    onPressed: () {
+                      KcHaptics.selection(context);
+                      Navigator.of(context).pop(const IconRef(name: ''));
+                    },
                     child: Text(l10n.iconRemove),
                   ),
               ],

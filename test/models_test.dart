@@ -8,14 +8,16 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 void main() {
   group('AppPreferences', () {
-    test('默认开启防截屏与剪贴板清除', () {
+    test('默认开启防截屏、剪贴板清除与触感反馈', () {
       const prefs = AppPreferences();
       expect(prefs.secureScreen, isTrue);
       expect(prefs.clipboardAutoClear, isTrue);
+      expect(prefs.hapticFeedback, isTrue);
 
       final restored = AppPreferences.fromJson(<String, Object?>{});
       expect(restored.secureScreen, isTrue);
       expect(restored.clipboardAutoClear, isTrue);
+      expect(restored.hapticFeedback, isTrue);
     });
 
     test('全部字段 JSON 往返', () {
@@ -26,6 +28,7 @@ void main() {
         customColorValue: 0xFF123456,
         showTokenCodes: false,
         showNextToken: true,
+        hapticFeedback: false,
         secureScreen: true,
         clipboardAutoClear: false,
         autoLockSeconds: 60,
@@ -62,6 +65,7 @@ void main() {
       expect(restored.customColorValue, 0xFF123456);
       expect(restored.showTokenCodes, isFalse);
       expect(restored.showNextToken, isTrue);
+      expect(restored.hapticFeedback, isFalse);
       expect(restored.secureScreen, isTrue);
       expect(restored.clipboardAutoClear, isFalse);
       expect(restored.autoLockSeconds, 60);
@@ -112,6 +116,7 @@ void main() {
       final restored = AppPreferences.fromJson(<String, Object?>{
         'presetIndex': 'oops',
         'showTokenCodes': 1,
+        'hapticFeedback': 0,
         'autoLockSeconds': 999,
         'customColorValue': 'bad',
         'backupTreeUri': 42,
@@ -124,6 +129,7 @@ void main() {
       });
       expect(restored.presetIndex, 0);
       expect(restored.showTokenCodes, isTrue);
+      expect(restored.hapticFeedback, isTrue);
       expect(restored.autoLockSeconds, 0);
       expect(restored.customColorValue, 0xFF2563EB);
       expect(restored.backupTreeUri, '');

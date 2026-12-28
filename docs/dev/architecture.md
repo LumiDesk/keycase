@@ -29,6 +29,7 @@ KeyCase 只交付 Android，权威数据是应用私有目录里的单个加密�
 | 页面 | `lib/pages/`；共用弹层入口在 `pages/sheets.dart`；设置首页与二级页分别在 `settings_page.dart`、`settings_sections.dart`；底部导航页签设置页在 `nav_tabs_settings_page.dart`；WebDAV 设置/配置/恢复在 `webdav_settings_page.dart`、`webdav_config_dialog.dart`、`webdav_restore_page.dart` |
 | 设计令牌与字体 | `lib/app/app_theme.dart`、`lib/app/app_typography.dart`（系统界面字体、验证码专用 JetBrains Mono 子集与许可证登记） |
 | 轻反馈 | `lib/app/feedback.dart` |
+| 触感 | `lib/app/haptics.dart`（统一入口，按当前偏好分发选择 / 轻击 / 中击三档触感） |
 | 日志 | `lib/app/logging/app_logger.dart` |
 | 工具函数 | `lib/app/util/`（日期、网址、密码生成） |
 

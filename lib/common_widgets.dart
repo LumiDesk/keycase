@@ -12,6 +12,7 @@ import 'package:flutter/material.dart';
 
 import 'app/app_theme.dart';
 import 'app/app_typography.dart';
+import 'app/haptics.dart';
 import 'app/icons/brand_icon.dart';
 import 'app/icons/icon_pack_labels.dart';
 import 'app/icons/icon_packs.dart';

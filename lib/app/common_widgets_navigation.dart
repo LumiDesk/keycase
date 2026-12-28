@@ -93,7 +93,10 @@ class _KcSpeedDialState extends State<KcSpeedDial>
           key: const ValueKey<String>('kc_speed_dial_toggle'),
           heroTag: 'kc_speed_dial_toggle',
           tooltip: widget.expanded ? widget.expandedTooltip : widget.tooltip,
-          onPressed: widget.onToggle,
+          onPressed: () {
+            KcHaptics.selection(context);
+            widget.onToggle();
+          },
           child: AnimatedBuilder(
             animation: _controller,
             // 加号转 45° 就是叉，比换图标更连贯。
@@ -152,7 +155,10 @@ class _KcSpeedDialState extends State<KcSpeedDial>
           child: FloatingActionButton.extended(
             key: ValueKey<String>('kc_speed_dial_${action.id}'),
             heroTag: 'kc_speed_dial_${action.id}',
-            onPressed: action.onPressed,
+            onPressed: () {
+              KcHaptics.light(context);
+              action.onPressed();
+            },
             icon: Icon(action.icon, size: 20),
             label: Text(action.label),
           ),

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
 import '../app/app_typography.dart';
+import '../app/haptics.dart';
 import '../app/models/models.dart';
 import '../app/otp/otp.dart';
 import '../app/otp/otp_clock.dart';
@@ -200,7 +201,10 @@ class _KcTokenTileState extends State<KcTokenTile> {
                 if (secret.isCounterBased)
                   IconButton(
                     tooltip: l10n.detailTokenCounter,
-                    onPressed: widget.onTap,
+                    onPressed: () {
+                      KcHaptics.selection(context);
+                      widget.onTap();
+                    },
                     icon: const Icon(Icons.numbers_rounded, size: 20),
                   )
                 else
@@ -234,8 +238,16 @@ class _ItemRow extends StatelessWidget {
         ? item.username.trim()
         : (item.urls.isNotEmpty ? item.urls.first : '');
     return InkWell(
-      onTap: onTap,
-      onLongPress: onLongPress,
+      onTap: () {
+        KcHaptics.selection(context);
+        onTap();
+      },
+      onLongPress: onLongPress == null
+          ? null
+          : () {
+              KcHaptics.medium(context);
+              onLongPress!();
+            },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 9),
         child: Row(

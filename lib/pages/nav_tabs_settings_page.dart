@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
+import '../app/haptics.dart';
 import '../app/keycase_scope.dart';
 import '../app/models/models.dart';
 import '../common_widgets.dart';
@@ -106,8 +107,10 @@ class NavTabsSettingsPage extends StatelessWidget {
                               ),
                               Switch(
                                 value: visible,
-                                onChanged: (value) =>
-                                    _setVisible(context, tab, value),
+                                onChanged: (value) {
+                                  KcHaptics.selection(context);
+                                  _setVisible(context, tab, value);
+                                },
                               ),
                             ],
                           ),

@@ -25,8 +25,14 @@ class KcSettingsRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     final dangerColor = kcSemantic(context, kcDanger);
+    final handleTap = onTap;
     return InkWell(
-      onTap: onTap,
+      onTap: handleTap == null
+          ? null
+          : () {
+              KcHaptics.selection(context);
+              handleTap();
+            },
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 12),
         child: Row(
@@ -116,7 +122,15 @@ class KcSwitchRow extends StatelessWidget {
       title: title,
       subtitle: subtitle,
       onTap: change == null ? null : () => change(!value),
-      trailing: Switch(value: value, onChanged: change),
+      trailing: Switch(
+        value: value,
+        onChanged: change == null
+            ? null
+            : (next) {
+                KcHaptics.selection(context);
+                change(next);
+              },
+      ),
     );
   }
 }
@@ -181,7 +195,10 @@ class KcMenuRow<T> extends StatelessWidget {
       selected: selected,
       idOf: idOf ?? (value) => '$value',
       labelOf: labelOf,
-      onSelected: onSelected,
+      onSelected: (value) {
+        KcHaptics.selection(context);
+        onSelected(value);
+      },
       semanticLabel: semanticLabel ?? title,
       keyPrefix: keyPrefix,
       builder: (context, openMenu, _) => dense
@@ -232,7 +249,10 @@ class KcMenuRow<T> extends StatelessWidget {
   Widget _buildDense(BuildContext context, VoidCallback openMenu) {
     final theme = Theme.of(context);
     return InkWell(
-      onTap: openMenu,
+      onTap: () {
+        KcHaptics.selection(context);
+        openMenu();
+      },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(
@@ -281,7 +301,10 @@ class KcValueRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     return InkWell(
-      onTap: onTap,
+      onTap: () {
+        KcHaptics.selection(context);
+        onTap();
+      },
       child: Padding(
         padding: const EdgeInsets.symmetric(vertical: 12),
         child: Row(

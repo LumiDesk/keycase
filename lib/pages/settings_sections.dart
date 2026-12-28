@@ -5,6 +5,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app/app_theme.dart';
 import '../app/app_version.dart';
 import '../app/feedback.dart';
+import '../app/haptics.dart';
 import '../app/keycase_controller.dart';
 import '../app/keycase_scope.dart';
 import '../app/logging/app_logger.dart';
@@ -84,6 +85,22 @@ class AppearanceSettingsPage extends StatelessWidget {
             onSelected: (value) => controller.updatePreferencesWith(
               (current) => current.copyWith(languageCode: value),
             ),
+          ),
+          const KcRowDivider(),
+          KcSwitchRow(
+            key: const ValueKey<String>('settings_haptic_feedback'),
+            icon: Icons.vibration_rounded,
+            title: l10n.settingsHaptics,
+            subtitle: l10n.settingsHapticsDesc,
+            value: preferences.hapticFeedback,
+            onChanged: (value) async {
+              await controller.updatePreferencesWith(
+                (current) => current.copyWith(hapticFeedback: value),
+              );
+              if (!context.mounted || !value) return;
+              // 打开后立即给一次轻触，确认反馈已经生效。
+              KcHaptics.selection(context);
+            },
           ),
         ]),
         KcSectionLabel(l10n.settingsBottomNav),

@@ -701,7 +701,10 @@ class _KcIconCell extends StatelessWidget {
     return InkWell(
       key: ValueKey<String>(cellKey),
       borderRadius: BorderRadius.circular(kcRadiusMd),
-      onTap: onTap,
+      onTap: () {
+        KcHaptics.selection(context);
+        onTap();
+      },
       child: Tooltip(
         message: iconTooltip(l10n, icon),
         child: Column(
@@ -758,9 +761,15 @@ class KcDetailRow extends StatelessWidget {
   Widget build(BuildContext context) {
     final theme = Theme.of(context);
     if (value.trim().isEmpty) return const SizedBox.shrink();
+    final handleTap = onTap;
     return InkWell(
       borderRadius: BorderRadius.circular(kcRadiusMd),
-      onTap: onTap,
+      onTap: handleTap == null
+          ? null
+          : () {
+              KcHaptics.selection(context);
+              handleTap();
+            },
       child: ConstrainedBox(
         constraints: const BoxConstraints(minHeight: 48),
         child: Padding(

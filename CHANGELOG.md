@@ -2,6 +2,14 @@
 
 All notable user-visible changes are recorded here. Internal refactors, tests and docs are not.
 
+## [Unreleased]
+
+### Added
+
+- Haptic feedback for navigation, settings, switches, menus, list items, copy and save actions,
+  QR recognition, and destructive confirmations. **Settings → Appearance → General → Haptic
+  feedback** turns it off; it is on by default.
+
 ## [1.2.8] - 2026-12-28
 
 ### Added

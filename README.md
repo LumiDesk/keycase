@@ -66,7 +66,7 @@ configure.
 | **Imports** | Aegis JSON exports (plain or password-encrypted), Google Authenticator migration links, KeyCase backups |
 | **Backups** | Encrypted `.kcbak` export/import; up to 10 automatic snapshots in a SAF folder you choose; optional WebDAV upload, automatic upload while unlocked, remote backup history, and restore from Settings or the lock/create screen |
 | **Cleanup** | Trash with restore and purge, security center for weak/reused/stale passwords |
-| **Appearance** | System/light/dark, five accent presets, custom HSV color, Chinese/English; bottom navigation with reorderable, hideable tabs (Settings always comes last) and standard/floating styles |
+| **Appearance** | System/light/dark, five accent presets, custom HSV color, Chinese/English, haptic feedback (on by default); bottom navigation with reorderable, hideable tabs (Settings always comes last) and standard/floating styles |
 | **Settings** | Category pages for appearance, security, tokens, data and backup (including WebDAV), and about |
 | **Updates** | Manual "check for updates" against GitHub Releases; no background polling |
 
@@ -111,6 +111,8 @@ lib/
 │   ├── util/                     date, URL, and password helpers
 │   ├── logging/                  AppLogger
 │   ├── app_theme.dart            design tokens and ThemeData
+│   ├── feedback.dart             in-app toast host
+│   ├── haptics.dart              preference-aware haptic feedback entry point
 │   └── app_typography.dart       UI/code fonts, weights, license registration
 ├── pages/                        screens; shared modal helpers live in sheets.dart
 ├── common_widgets.dart           shared widgets (parts under app/)

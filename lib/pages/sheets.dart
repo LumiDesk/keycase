@@ -7,6 +7,7 @@ import 'package:solid_dialog/solid_dialog.dart';
 
 import '../app/app_theme.dart';
 import '../app/feedback.dart';
+import '../app/haptics.dart';
 import '../app/keycase_scope.dart';
 import '../l10n/app_localizations.dart';
 
@@ -126,7 +127,14 @@ Future<bool> showKcConfirm({
             kind: destructive
                 ? SolidDialogActionKind.destructive
                 : SolidDialogActionKind.primary,
-            onPressed: (context) => Navigator.of(context).pop(true),
+            onPressed: (context) {
+              if (destructive) {
+                KcHaptics.medium(context);
+              } else {
+                KcHaptics.light(context);
+              }
+              Navigator.of(context).pop(true);
+            },
           ),
         ],
       );
@@ -270,6 +278,7 @@ Future<void> copyToClipboard(
     cancelPendingClipboardClear();
   }
   if (!context.mounted || !feedback) return;
+  KcHaptics.light(context);
   final messenger = KcFeedbackScope.maybeOf(context);
   messenger?.show(AppLocalizations.of(context).copied);
 }
