@@ -31,9 +31,9 @@
   `lib/pages/settings_sections.dart`，统一使用 `KcSubHeader`；行内交互继续复用
   `KcSettingsRow`、`KcSwitchRow` 与 `KcMenuRow<T>`，不另造设置控件。
 - **触感统一入口**：所有触感经 `KcHaptics` 触发，每次读取 `hapticFeedback` 偏好；设备不支持或
-  平台调用失败时静默降级。`KcSettingsRow`、`KcSwitchRow`、`KcMenuRow`、`KcCard`、`KcDetailRow`
-  与条目行已内置点击时的选择触感，调用方不要重复触发；页面自定义交互直接调用三档方法，禁止
-  直接使用 Flutter 的 `HapticFeedback`。
+  平台调用失败时静默降级。`KcSettingsRow`、`KcSwitchRow`、`KcMenuRow`、`KcCard`、`KcDetailRow`、
+  `KcSubHeader`、`KcSpeedDial`、条目行与图标网格格子已在交互处内置触感，调用方不要重复触发；
+  页面自定义交互直接调用三档方法，禁止直接使用 Flutter 的 `HapticFeedback`。
 
 ## 1. 页面骨架（`lib/app/common_widgets_scaffold.dart`）
 
