@@ -52,7 +52,7 @@
 | `KcAnimatedCode` | 会做换码过渡的验证码文本；`KcCodeEffect` 决定飘散/滚动/淡入/直替 |
 | `KcHiddenOtpCode` | 按等宽验证码排版生成统一尺寸的圆形占位，只绘制几何图形，不渲染数字文本 |
 | `KcCountdownRing` | 倒计时环，最后 5 秒转警示色 |
-| `KcDetailRow` | 详情行：标签 + 值 + 复制/尾随操作（值最多两行，长文本改用 `KcTextSection`） |
+| `KcDetailRow` | 详情行：标签 + 值 + 复制/尾随操作；左右留白 14、最小高度 48（值最多两行，长文本改用 `KcTextSection`） |
 | `KcTextSection` | 分组标题 + 卡片内长文本（备注）：高度自适应、可长按选择、无复制按钮 |
 | `KcInlineError` | 表单/页面内联错误（图标 + 文本 + 语义色） |
 

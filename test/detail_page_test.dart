@@ -98,6 +98,99 @@ void main() {
       notes,
     );
     expect(find.text('高级设置'), findsOneWidget);
+    final advancedCard = find.ancestor(
+      of: find.text('类型'),
+      matching: find.byType(KcCard),
+    );
+    expect(
+      find.descendant(of: advancedCard, matching: find.byType(KcRowDivider)),
+      findsNWidgets(3),
+    );
+    await disposeTestController(tester, test.controller);
+  });
+
+  testWidgets('登录项详情字段之间用分割线连接并跳过空字段', (tester) async {
+    final test = makeController(
+      items: <VaultItem>[
+        testLogin(
+          username: '   ',
+          urls: <String>['https://github.com', 'https://gist.github.com'],
+        ),
+      ],
+    );
+    await test.controller.bootstrap();
+    await test.controller.unlock('pw');
+
+    await pumpKcPage(
+      tester,
+      controller: test.controller,
+      page: const ItemDetailPage(itemId: 'login-1'),
+    );
+
+    final loginCard = find.ancestor(
+      of: find.text('密码'),
+      matching: find.byType(KcCard),
+    );
+    expect(loginCard, findsOneWidget);
+    expect(
+      find.descendant(of: loginCard, matching: find.byType(KcDetailRow)),
+      findsNWidgets(3),
+    );
+    expect(
+      find.descendant(of: loginCard, matching: find.byType(KcRowDivider)),
+      findsNWidgets(2),
+    );
+    expect(
+      find.descendant(of: loginCard, matching: find.text('账号')),
+      findsNothing,
+    );
+
+    final updatedCard = find.ancestor(
+      of: find.text('创建时间'),
+      matching: find.byType(KcCard),
+    );
+    expect(
+      find.descendant(of: updatedCard, matching: find.byType(KcDetailRow)),
+      findsNWidgets(2),
+    );
+    expect(
+      find.descendant(of: updatedCard, matching: find.byType(KcRowDivider)),
+      findsOneWidget,
+    );
+    await disposeTestController(tester, test.controller);
+  });
+
+  testWidgets('登录项详情的信息卡片与备注卡片左右对齐', (tester) async {
+    final test = makeController(
+      items: <VaultItem>[testLogin(notes: '恢复码见离线保险箱')],
+    );
+    await test.controller.bootstrap();
+    await test.controller.unlock('pw');
+
+    await pumpKcPage(
+      tester,
+      controller: test.controller,
+      page: const ItemDetailPage(itemId: 'login-1'),
+    );
+
+    final loginCard = find.ancestor(
+      of: find.text('密码'),
+      matching: find.byType(KcCard),
+    );
+    final updatedCard = find.ancestor(
+      of: find.text('创建时间'),
+      matching: find.byType(KcCard),
+    );
+    final notesCard = find.descendant(
+      of: find.byType(KcTextSection),
+      matching: find.byType(KcCard),
+    );
+    final notesRect = tester.getRect(notesCard);
+    for (final card in <Finder>[loginCard, updatedCard]) {
+      final rect = tester.getRect(card);
+      expect(rect.left, notesRect.left);
+      expect(rect.right, notesRect.right);
+    }
     await disposeTestController(tester, test.controller);
   });
 }

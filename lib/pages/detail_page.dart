@@ -177,80 +177,70 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                       child: _DetailHero(item: item),
                     ),
                     const SizedBox(height: 14),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 12),
-                      child: item.isToken
-                          ? TapRegion(
-                              onTapOutside: (_) => _hideCode(),
-                              child: _TokenPanel(
-                                item: item,
-                                showCode: preferences.showTokenCodes,
-                                showNext: preferences.showNextToken,
-                                grouping: preferences.codeGrouping,
-                                codeEffect: kcCodeEffectOf(
-                                  preferences.codeAnimation,
-                                ),
-                                revealedUntil: _revealUntil,
-                                onReveal: _revealFor,
-                              ),
-                            )
-                          : _LoginPanel(
-                              item: item,
-                              showPassword: _showPassword,
-                              onTogglePassword: () => setState(
-                                () => _showPassword = !_showPassword,
-                              ),
+                    if (item.isToken)
+                      Padding(
+                        padding: const EdgeInsets.symmetric(horizontal: 12),
+                        child: TapRegion(
+                          onTapOutside: (_) => _hideCode(),
+                          child: _TokenPanel(
+                            item: item,
+                            showCode: preferences.showTokenCodes,
+                            showNext: preferences.showNextToken,
+                            grouping: preferences.codeGrouping,
+                            codeEffect: kcCodeEffectOf(
+                              preferences.codeAnimation,
                             ),
-                    ),
+                            revealedUntil: _revealUntil,
+                            onReveal: _revealFor,
+                          ),
+                        ),
+                      )
+                    else
+                      _LoginPanel(
+                        item: item,
+                        showPassword: _showPassword,
+                        onTogglePassword: () =>
+                            setState(() => _showPassword = !_showPassword),
+                      ),
                     if (item.notes.trim().isNotEmpty)
                       KcTextSection(title: l10n.detailNotes, text: item.notes),
                     if (item.isToken) ...<Widget>[
                       KcSectionLabel(l10n.editorAdvanced),
-                      KcCard(
-                        margin: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Column(
-                          children: <Widget>[
-                            KcDetailRow(
-                              label: l10n.detailTokenType,
-                              value: _typeLabel(item.totp!.type, l10n),
-                            ),
-                            KcDetailRow(
-                              label: l10n.detailTokenAlgorithm,
-                              value: item.totp!.algorithm.name.toUpperCase(),
-                            ),
-                            KcDetailRow(
-                              label: l10n.detailTokenDigits,
-                              value: '${item.totp!.effectiveDigits}',
-                            ),
-                            KcDetailRow(
-                              label: l10n.detailTokenPeriod,
-                              value: l10n.secondsValue(item.totp!.period),
-                            ),
-                            if (item.totp!.isCounterBased)
-                              KcDetailRow(
-                                label: l10n.detailTokenCounter,
-                                value: '${item.totp!.counter}',
-                              ),
-                          ],
+                      _detailCard(<Widget>[
+                        KcDetailRow(
+                          label: l10n.detailTokenType,
+                          value: _typeLabel(item.totp!.type, l10n),
                         ),
-                      ),
+                        KcDetailRow(
+                          label: l10n.detailTokenAlgorithm,
+                          value: item.totp!.algorithm.name.toUpperCase(),
+                        ),
+                        KcDetailRow(
+                          label: l10n.detailTokenDigits,
+                          value: '${item.totp!.effectiveDigits}',
+                        ),
+                        KcDetailRow(
+                          label: l10n.detailTokenPeriod,
+                          value: l10n.secondsValue(item.totp!.period),
+                        ),
+                        if (item.totp!.isCounterBased)
+                          KcDetailRow(
+                            label: l10n.detailTokenCounter,
+                            value: '${item.totp!.counter}',
+                          ),
+                      ]),
                     ],
                     KcSectionLabel(l10n.detailUpdated),
-                    KcCard(
-                      margin: const EdgeInsets.symmetric(horizontal: 12),
-                      child: Column(
-                        children: <Widget>[
-                          KcDetailRow(
-                            label: l10n.detailCreated,
-                            value: formatDateTime(context, item.createdAt),
-                          ),
-                          KcDetailRow(
-                            label: l10n.detailUpdated,
-                            value: formatDateTime(context, item.updatedAt),
-                          ),
-                        ],
+                    _detailCard(<Widget>[
+                      KcDetailRow(
+                        label: l10n.detailCreated,
+                        value: formatDateTime(context, item.createdAt),
                       ),
-                    ),
+                      KcDetailRow(
+                        label: l10n.detailUpdated,
+                        value: formatDateTime(context, item.updatedAt),
+                      ),
+                    ]),
                   ],
                 ),
               ),
@@ -284,6 +274,23 @@ String _typeLabel(OtpType type, AppLocalizations l10n) => switch (type) {
   OtpType.hotp => l10n.tokenTypeHotp,
   OtpType.steam => l10n.tokenTypeSteam,
 };
+
+/// 详情卡片：行内左右留白由 [KcDetailRow] 提供，行间统一使用分割线。
+Widget _detailCard(List<Widget> rows) {
+  if (rows.isEmpty) return const SizedBox.shrink();
+  return KcCard(
+    margin: const EdgeInsets.symmetric(horizontal: 12),
+    padding: EdgeInsets.zero,
+    child: Column(
+      children: <Widget>[
+        for (var i = 0; i < rows.length; i++) ...<Widget>[
+          if (i > 0) const KcRowDivider(),
+          rows[i],
+        ],
+      ],
+    ),
+  );
+}
 
 class _DetailHero extends StatelessWidget {
   const _DetailHero({required this.item});
@@ -341,60 +348,56 @@ class _LoginPanel extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final l10n = AppLocalizations.of(context);
-    return KcCard(
-      child: Column(
-        children: <Widget>[
-          KcDetailRow(
-            label: l10n.detailUsername,
-            value: item.username,
-            onCopy: item.username.isEmpty
-                ? null
-                : () => copyToClipboard(context, item.username),
-          ),
-          KcDetailRow(
-            label: l10n.detailPassword,
-            value: item.password,
-            obscure: !showPassword,
-            onCopy: item.password.isEmpty
-                ? null
-                : () => copyToClipboard(context, item.password),
-            trailing: Row(
-              mainAxisSize: MainAxisSize.min,
-              children: <Widget>[
-                IconButton(
-                  onPressed: onTogglePassword,
-                  tooltip: showPassword
-                      ? l10n.actionHidePassword
-                      : l10n.actionShowPassword,
-                  icon: Icon(
-                    showPassword
-                        ? Icons.visibility_off_outlined
-                        : Icons.visibility_outlined,
+    final rows = <Widget>[
+      if (item.username.trim().isNotEmpty)
+        KcDetailRow(
+          label: l10n.detailUsername,
+          value: item.username,
+          onCopy: () => copyToClipboard(context, item.username),
+        ),
+      if (item.password.trim().isNotEmpty)
+        KcDetailRow(
+          label: l10n.detailPassword,
+          value: item.password,
+          obscure: !showPassword,
+          onCopy: () => copyToClipboard(context, item.password),
+          trailing: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: <Widget>[
+              IconButton(
+                onPressed: onTogglePassword,
+                tooltip: showPassword
+                    ? l10n.actionHidePassword
+                    : l10n.actionShowPassword,
+                icon: Icon(
+                  showPassword
+                      ? Icons.visibility_off_outlined
+                      : Icons.visibility_outlined,
+                  size: 18,
+                ),
+              ),
+              if (isWeakPassword(item.password))
+                Tooltip(
+                  message: l10n.securityWeak,
+                  child: Icon(
+                    Icons.warning_amber_rounded,
                     size: 18,
+                    color: kcSemantic(context, kcWarning),
                   ),
                 ),
-                if (isWeakPassword(item.password))
-                  Tooltip(
-                    message: l10n.securityWeak,
-                    child: Icon(
-                      Icons.warning_amber_rounded,
-                      size: 18,
-                      color: kcSemantic(context, kcWarning),
-                    ),
-                  ),
-              ],
-            ),
+            ],
           ),
-          for (final url in item.urls)
-            KcDetailRow(
-              label: l10n.detailUrl,
-              value: displayUrl(url),
-              onCopy: () => copyToClipboard(context, url),
-              onTap: () => _openUrl(context, url),
-            ),
-        ],
-      ),
-    );
+        ),
+      for (final url in item.urls)
+        if (displayUrl(url).trim().isNotEmpty)
+          KcDetailRow(
+            label: l10n.detailUrl,
+            value: displayUrl(url),
+            onCopy: () => copyToClipboard(context, url),
+            onTap: () => _openUrl(context, url),
+          ),
+    ];
+    return _detailCard(rows);
   }
 
   Future<void> _openUrl(BuildContext context, String raw) async {

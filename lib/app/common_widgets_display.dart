@@ -761,39 +761,42 @@ class KcDetailRow extends StatelessWidget {
     return InkWell(
       borderRadius: BorderRadius.circular(kcRadiusMd),
       onTap: onTap,
-      child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 10),
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: <Widget>[
-            SizedBox(
-              width: 92,
-              child: Text(
-                label,
-                style: theme.textTheme.bodySmall?.copyWith(
-                  color: kcMutedTextColor(context),
+      child: ConstrainedBox(
+        constraints: const BoxConstraints(minHeight: 48),
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 4),
+          child: Row(
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: <Widget>[
+              SizedBox(
+                width: 92,
+                child: Text(
+                  label,
+                  style: theme.textTheme.bodySmall?.copyWith(
+                    color: kcMutedTextColor(context),
+                  ),
                 ),
               ),
-            ),
-            Expanded(
-              child: Text(
-                obscure ? '••••••••' : value,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: kcFontWeightStyle(
-                  FontWeight.w500,
-                  base: theme.textTheme.bodyLarge,
+              Expanded(
+                child: Text(
+                  obscure ? '••••••••' : value,
+                  maxLines: 2,
+                  overflow: TextOverflow.ellipsis,
+                  style: kcFontWeightStyle(
+                    FontWeight.w500,
+                    base: theme.textTheme.bodyLarge,
+                  ),
                 ),
               ),
-            ),
-            ?trailing,
-            if (onCopy != null)
-              IconButton(
-                onPressed: onCopy,
-                icon: const Icon(Icons.copy_rounded, size: 18),
-                tooltip: AppLocalizations.of(context).actionCopy,
-              ),
-          ],
+              ?trailing,
+              if (onCopy != null)
+                IconButton(
+                  onPressed: onCopy,
+                  icon: const Icon(Icons.copy_rounded, size: 18),
+                  tooltip: AppLocalizations.of(context).actionCopy,
+                ),
+            ],
+          ),
         ),
       ),
     );

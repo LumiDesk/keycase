@@ -56,6 +56,28 @@ void main() {
     expect(copied, isTrue);
   });
 
+  testWidgets('详情行无论是否带操作都保持 48 最小高度', (tester) async {
+    await tester.pumpWidget(
+      host(
+        SizedBox(
+          width: 360,
+          child: KcDetailRow(label: '账号', value: 'talyra42', onCopy: () {}),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(KcDetailRow)).height, 48);
+
+    await tester.pumpWidget(
+      host(
+        const SizedBox(
+          width: 360,
+          child: KcDetailRow(label: '账号', value: 'talyra42'),
+        ),
+      ),
+    );
+    expect(tester.getSize(find.byType(KcDetailRow)).height, 48);
+  });
+
   testWidgets('隐藏态验证码不泄露数字', (tester) async {
     await tester.pumpWidget(
       host(KcCodeCapsule(code: '123 456', hidden: true, onTap: () {})),
