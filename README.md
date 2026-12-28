@@ -46,6 +46,11 @@ configure.
     <td align="center"><img src="docs/screenshots/webdav-restore.png" width="220" alt="WebDAV restore, dark" /><br /><sub>WebDAV restore</sub></td>
     <td align="center"><img src="docs/screenshots/dialog-confirm.png" width="220" alt="SolidDialog confirmation, dark" /><br /><sub>Confirmation dialog</sub></td>
   </tr>
+  <tr>
+    <td align="center"><img src="docs/screenshots/appearance-dark.png" width="220" alt="Appearance settings, dark" /><br /><sub>Appearance</sub></td>
+    <td align="center"><img src="docs/screenshots/nav-tabs-dark.png" width="220" alt="Bottom navigation tabs, dark" /><br /><sub>Bottom navigation tabs</sub></td>
+    <td align="center"><img src="docs/screenshots/home-floating-dark.png" width="220" alt="Home with floating navigation, dark" /><br /><sub>Floating navigation</sub></td>
+  </tr>
 </table>
 
 ## Features
