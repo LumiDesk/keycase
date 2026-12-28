@@ -64,7 +64,7 @@ void main() {
     await disposeTestController(tester, test.controller);
   });
 
-  testWidgets('外观页只包含显示模式、主题色与语言', (tester) async {
+  testWidgets('外观页按全局与底部导航栏分组', (tester) async {
     final test = makeController();
     await test.controller.bootstrap();
     await test.controller.unlock('pw');
@@ -72,10 +72,50 @@ void main() {
     await pumpKcPage(tester, controller: test.controller, page: settingsPage());
     await openCategory(tester, 'appearance');
 
+    expect(find.text('全局'), findsOneWidget);
     expect(find.text('显示模式'), findsOneWidget);
     expect(find.text('主题色'), findsOneWidget);
     expect(find.text('语言'), findsOneWidget);
+    expect(find.text('底部导航栏'), findsOneWidget);
+    expect(find.text('导航栏样式'), findsOneWidget);
+    expect(find.text('页签'), findsOneWidget);
+    expect(
+      tester.getTopLeft(find.text('全局')).dy <
+          tester.getTopLeft(find.text('显示模式')).dy,
+      isTrue,
+    );
+    expect(
+      tester.getTopLeft(find.text('显示模式')).dy <
+          tester.getTopLeft(find.text('底部导航栏')).dy,
+      isTrue,
+    );
+    expect(
+      tester.getTopLeft(find.text('底部导航栏')).dy <
+          tester.getTopLeft(find.text('导航栏样式')).dy,
+      isTrue,
+    );
     expect(find.byIcon(Icons.text_fields_rounded), findsNothing);
+    await disposeTestController(tester, test.controller);
+  });
+
+  testWidgets('外观页可切换导航栏样式并写入偏好', (tester) async {
+    final test = makeController();
+    await test.controller.bootstrap();
+    await test.controller.unlock('pw');
+
+    await pumpKcPage(tester, controller: test.controller, page: settingsPage());
+    await openCategory(tester, 'appearance');
+    expect(find.text('标准'), findsOneWidget);
+
+    await tester.tap(find.text('导航栏样式'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('悬浮').last);
+    await tester.pumpAndSettle();
+
+    expect(test.controller.preferences.navBarStyle, NavBarStyle.floating);
+    expect(test.preferences.value.navBarStyle, NavBarStyle.floating);
+    expect(find.text('悬浮'), findsOneWidget);
+    expect(find.text('标准'), findsNothing);
     await disposeTestController(tester, test.controller);
   });
 

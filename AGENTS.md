@@ -56,6 +56,7 @@ tool/                          # 本地基准等非产品入口
 - 权威状态集中在 `KeyCaseController`（`ChangeNotifier`），经 `KeyCaseScope`（`InheritedNotifier`）注入；不使用 Provider / Riverpod / Bloc。
 - `VaultRepository` 独占「解锁会话 + vault key + 写互斥」，Controller 只调它的方法；UI 只调 Controller。
 - 条目数据只存在于内存与 `vault.kcv`；设备偏好（主题、语言、自动锁定、显示选项）走 `PreferencesStore`，绝不进容器。
+- 底部导航栏的页签顺序、显示开关与标准/悬浮样式属于设备偏好；设置页签固定排在最后且不可关闭，首页被关闭时返回键不再跳回首页。
 - Argon2id 与容器解密在后台 isolate 里完成；AES 正文加密在主 isolate（几十 KB 级，毫秒完成）。
 - WebDAV 网络上传由独立协调器执行，不占用 `_opTail`；锁定时取消并清空内存凭据，旧会话回调不得更新新会话。
 
