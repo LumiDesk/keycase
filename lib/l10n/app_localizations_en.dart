@@ -350,7 +350,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsAppearanceDesc =>
-      'Display mode, accent color, language, and navigation';
+      'Display mode, accent color, language, haptics, and navigation';
 
   @override
   String get settingsGeneral => 'General';
@@ -395,6 +395,13 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get settingsLanguage => 'Language';
+
+  @override
+  String get settingsHaptics => 'Haptic feedback';
+
+  @override
+  String get settingsHapticsDesc =>
+      'Subtle feedback for navigation, switches, and actions';
 
   @override
   String get languageSystem => 'System';

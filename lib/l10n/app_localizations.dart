@@ -755,7 +755,7 @@ abstract class AppLocalizations {
   /// No description provided for @settingsAppearanceDesc.
   ///
   /// In zh, this message translates to:
-  /// **'显示模式、主题色、语言与导航栏'**
+  /// **'显示模式、主题色、语言、触感与导航栏'**
   String get settingsAppearanceDesc;
 
   /// No description provided for @settingsGeneral.
@@ -841,6 +841,18 @@ abstract class AppLocalizations {
   /// In zh, this message translates to:
   /// **'语言'**
   String get settingsLanguage;
+
+  /// No description provided for @settingsHaptics.
+  ///
+  /// In zh, this message translates to:
+  /// **'触感反馈'**
+  String get settingsHaptics;
+
+  /// No description provided for @settingsHapticsDesc.
+  ///
+  /// In zh, this message translates to:
+  /// **'导航、开关与操作时提供轻微触感'**
+  String get settingsHapticsDesc;
 
   /// No description provided for @languageSystem.
   ///

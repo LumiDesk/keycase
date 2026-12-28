@@ -9,8 +9,9 @@
 | 容器与仓库 | `KCV1` 创建/解锁/篡改、同明文重复 seal 的 nonce、改密轮换 vault key、备份替换、内层头校验、保存串行、并发会话提交只接受首个完成、锁定竞态（不写回、不复活、key 清零、磁盘不变）、删除、schemaVersion 校验 | `test/vault_container_test.dart`、`test/vault_repository_test.dart` |
 | 状态与操作 | Controller 启动、创建/解锁/锁定、自动锁定与时钟暂停、条目增删改、收藏/HOTP 快照策略、偏好串行更新与落盘失败、生物识别、备份/导入、并发队列、锁定竞态 | `test/controller_test.dart`、`test/backup_service_test.dart` |
 | 页面与组件 | 解锁页自动指纹、验证码隐藏/揭开与几何布局、速拨展开/收起点击策略、锚点菜单、搜索、详情收藏与备注、设置分类导航与二级页、底部导航排序/隐藏与悬浮样式、页签设置页拖动排序、编辑、系统返回确认、扫码预填与畸形链接、锁定后回到原页面、锁屏期间异步保存不弹掉锁屏、揭开的密码锁后重置、改密错误、Aegis 取消、列表排序、剪贴板重复复制计时、主色与开关对比度、精简验证码字体资源、图标选择器/图标库/多包匹配、英文复数 | `test/*_test.dart`、`test/nav_customization_test.dart`、`test/lock_navigation_test.dart`、`test/list_sort_test.dart`、`test/clipboard_test.dart`、`test/theme_contrast_test.dart`、`test/app_typography_test.dart`、`test/icon_pack_test.dart` |
+| 触感 | 默认开启与 JSON 持久化、关闭后底部导航/复制/确认静默、外观页开关与开启预览、三档平台调用、复制成功与危险确认档位 | `test/haptics_test.dart`、`test/models_test.dart` |
 | 布局 | 360dp + 2x 字号无溢出（设置一级/二级页、首页、登录/令牌详情、编辑页长备注、页签设置页、悬浮导航主壳） | `test/layout_test.dart` |
-| 组件策略 | 禁止底部单选弹层、禁止分段单选控件、禁止 `sheets.dart` 之外的裸弹层 | `test/component_policy_test.dart` |
+| 组件策略 | 禁止底部单选弹层、禁止分段单选控件、禁止 `sheets.dart` 之外的裸弹层、禁止绕过 `KcHaptics` 直接调用触感 | `test/component_policy_test.dart` |
 | 弹窗 | SolidDialog 主题/对比度、确认/说明/原始文本输入、密码隐藏、多行、取消语义 | `test/dialog_components_test.dart`、`test/theme_contrast_test.dart`、`test/component_policy_test.dart` |
 | WebDAV 协议与策略 | 集合 URL/私网 HTTP、严格文件名校验与轮转、PROPFIND 多命名空间解析、loopback 假服务器上的 MKCOL/PROPFIND/PUT/GET/DELETE、Basic 头、401/404/409/412/重定向、chunked 超限、取消与超时 | `test/webdav_endpoint_test.dart`、`test/webdav_client_test.dart` |
 | WebDAV 状态与 UI | 配置测试/保存/回滚、无明文偏好、Keystore 端口、pending 合并与最新 revision、锁定取消与解锁重传、失败暂停/手动恢复、断开/删除清理、临时连接恢复、配置弹窗与恢复列表 | `test/webdav_controller_test.dart`、`test/webdav_ui_test.dart` |
@@ -56,6 +57,7 @@ flutter test --coverage
 - 剪贴板：复制密码后 60 秒清空；复制别的内容后 60 秒不被清掉；安全设置里可关闭。
 - 详情页顶栏：登录项与令牌都只有「收藏 → 更多」两个动作；点星标即刻变实心警示色，再点恢复描边；更多菜单只有编辑与移到回收站，收藏只出现在顶栏。
 - 备注：编辑页备注框随内容增高、没有行数上限；详情页备注完整显示在独立区块，长按可选中复制，右侧没有复制按钮；令牌详情只有一个「备注」标题。
+- 触感：首次启动默认开启；「设置 → 外观 → 全局 → 触感反馈」关闭后，底部导航、设置行、开关、菜单、收藏、复制成功和确认按钮都不再触发触感；重新打开时立即给一次选择触感。开启时底部导航/菜单/开关是较轻的选择触感，复制、收藏、保存成功与扫码识别是轻击，破坏性确认是中等触感；系统关闭触感时一律不震动。
 - 揭开的秘密：详情页显示密码或验证码后锁定再解锁，回到详情时密码/验证码恢复隐藏；在 10 秒内编辑令牌更换密钥后，列表行的旧揭开态不延续到新密钥。
 - 改主密码：成功后指纹入口关闭、旧登记失效；用新密码解锁后重新启用指纹可正常解锁。最近更新/收藏优先排序在跨首字母条目上保持全局顺序。
 - 锁定竞态：保存瞬间按 Home/锁屏，回来必须要求解锁，且没有数据回写或会话复活。

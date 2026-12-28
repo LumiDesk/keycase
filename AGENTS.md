@@ -35,6 +35,7 @@ lib/
 │   ├── keycase_controller*.dart / keycase_scope.dart
 │   ├── app_theme.dart         # 设计令牌与 ThemeData
 │   ├── feedback.dart          # 轻反馈宿主
+│   ├── haptics.dart           # 统一触感入口（受设备偏好控制）
 │   └── messages.dart          # 错误码/提示码 → 文案
 ├── pages/                     # 页面；共用弹层入口在 sheets.dart
 ├── common_widgets.dart        # 通用组件稳定入口，实现按 part 拆分在 app/
@@ -120,6 +121,9 @@ tool/                          # 本地基准等非产品入口
   `kcCodeFontFamily`（仅含空格、数字与大写字母的 JetBrains Mono 子集）。显式字重统一经
   `kcFontWeightStyle`。
 - 表面一律不透明实色：禁止背景模糊、渐变、片元滤镜。
+- 触感统一经 `KcHaptics` 的 `selection` / `light` / `medium` 三档触发，每次触发都读取
+  `hapticFeedback` 偏好；不得直接调用 `HapticFeedback` 绕过设置。组件已内置的选择触感不要在
+  页面调用方重复触发。
 
 ### 弹窗与输入
 

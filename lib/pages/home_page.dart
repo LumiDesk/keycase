@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
 import '../app/app_typography.dart';
+import '../app/haptics.dart';
 import '../app/keycase_scope.dart';
 import '../app/models/models.dart';
 import '../app/otp/otp_clock.dart';
@@ -90,7 +91,10 @@ class HomePage extends StatelessWidget {
                 IconButton(
                   tooltip: l10n.actionSearch,
                   icon: const Icon(Icons.search_rounded),
-                  onPressed: onOpenSearch,
+                  onPressed: () {
+                    KcHaptics.selection(context);
+                    onOpenSearch();
+                  },
                 ),
               ],
             ),
@@ -118,7 +122,10 @@ class HomePage extends StatelessWidget {
                           title: l10n.homeEmptyTitle,
                           description: l10n.homeEmptyDesc,
                           action: FilledButton(
-                            onPressed: onBrowseLogins,
+                            onPressed: () {
+                              KcHaptics.light(context);
+                              onBrowseLogins();
+                            },
                             child: Text(l10n.actionAdd),
                           ),
                         ),
@@ -215,7 +222,10 @@ class _OverviewCard extends StatelessWidget {
           const SizedBox(height: 12),
           InkWell(
             borderRadius: BorderRadius.circular(kcRadiusMd),
-            onTap: onOpenSecurity,
+            onTap: () {
+              KcHaptics.selection(context);
+              onOpenSecurity();
+            },
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(

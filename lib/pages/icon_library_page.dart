@@ -2,6 +2,7 @@ import 'package:anchored_menu/anchored_menu.dart';
 import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
+import '../app/haptics.dart';
 import '../app/icons/brand_icon.dart';
 import '../app/icons/icon_pack_labels.dart';
 import '../app/icons/icon_packs.dart';
@@ -174,7 +175,10 @@ class _IconLibraryPageState extends State<IconLibraryPage> {
       id: pack?.name ?? 'all',
       title: label,
       selected: _pack == pack,
-      onPressed: () => setState(() => _pack = pack),
+      onPressed: () {
+        KcHaptics.selection(context);
+        setState(() => _pack = pack);
+      },
     );
   }
 }

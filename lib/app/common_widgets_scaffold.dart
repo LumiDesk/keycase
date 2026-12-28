@@ -50,8 +50,9 @@ class KcCard extends StatelessWidget {
       ),
     );
     final content = Padding(padding: padding, child: child);
+    final handleTap = onTap;
 
-    final card = onTap == null
+    final card = handleTap == null
         ? Container(decoration: decoration, child: content)
         : Material(
             color: Colors.transparent,
@@ -59,7 +60,10 @@ class KcCard extends StatelessWidget {
               decoration: decoration,
               child: InkWell(
                 borderRadius: borderRadius,
-                onTap: onTap,
+                onTap: () {
+                  KcHaptics.selection(context);
+                  handleTap();
+                },
                 child: content,
               ),
             ),
@@ -149,7 +153,10 @@ class KcSubHeader extends StatelessWidget {
         child: Row(
           children: <Widget>[
             IconButton(
-              onPressed: onBack,
+              onPressed: () {
+                KcHaptics.selection(context);
+                onBack();
+              },
               icon: const Icon(Icons.arrow_back_rounded),
               tooltip: l10n.actionBack,
             ),

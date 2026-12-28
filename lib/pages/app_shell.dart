@@ -5,6 +5,7 @@ import 'package:flutter/services.dart';
 
 import '../app/app_theme.dart';
 import '../app/feedback.dart';
+import '../app/haptics.dart';
 import '../app/keycase_controller.dart';
 import '../app/keycase_scope.dart';
 import '../app/models/models.dart';
@@ -222,7 +223,10 @@ class _AppShellState extends State<AppShell> {
           NavTab.logins => FloatingActionButton(
             key: const ValueKey<String>('login_add_fab'),
             heroTag: 'login_add_fab',
-            onPressed: () => _openEditor(),
+            onPressed: () {
+              KcHaptics.light(context);
+              _openEditor();
+            },
             tooltip: l10n.editorNewLogin,
             child: const Icon(Icons.add_rounded),
           ),
@@ -343,7 +347,10 @@ class _AppShellState extends State<AppShell> {
           ? NavigationDestinationLabelBehavior.alwaysHide
           : NavigationDestinationLabelBehavior.alwaysShow,
       selectedIndex: selected,
-      onDestinationSelected: (index) => _goToTab(tabs[index]),
+      onDestinationSelected: (index) {
+        KcHaptics.selection(context);
+        _goToTab(tabs[index]);
+      },
       destinations: <Widget>[for (final tab in tabs) _destination(tab, l10n)],
     );
   }

@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:mobile_scanner/mobile_scanner.dart';
 
 import '../app/app_theme.dart';
+import '../app/haptics.dart';
 import '../app/import/google_migration.dart';
 import '../app/import/otpauth_parser.dart';
 import '../app/keycase_controller.dart';
@@ -153,6 +154,7 @@ class _TokenScanPageState extends State<TokenScanPage>
         }
         if (controller.state.isUnlocked &&
             ModalRoute.of(context)?.isCurrent == true) {
+          KcHaptics.light(context);
           Navigator.of(context).pop(true);
         } else {
           _handling = false;
@@ -176,6 +178,7 @@ class _TokenScanPageState extends State<TokenScanPage>
         return;
       }
       final item = payload.toItem(DateTime.now().toUtc());
+      KcHaptics.light(context);
       await Navigator.of(context).pushReplacement<void, void>(
         MaterialPageRoute<void>(
           builder: (_) =>

@@ -9,6 +9,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../app/app_theme.dart';
 import '../app/app_typography.dart';
 import '../app/feedback.dart';
+import '../app/haptics.dart';
 import '../app/keycase_scope.dart';
 import '../app/logging/app_logger.dart';
 import '../app/models/models.dart';
@@ -136,7 +137,10 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                     tooltip: item.favorite
                         ? l10n.detailUnfavorite
                         : l10n.detailFavorite,
-                    onPressed: () => controller.toggleFavorite(item.id),
+                    onPressed: () {
+                      KcHaptics.selection(context);
+                      controller.toggleFavorite(item.id);
+                    },
                     icon: Icon(
                       item.favorite
                           ? Icons.star_rounded
@@ -154,7 +158,10 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                         id: 'edit',
                         title: l10n.actionEdit,
                         icon: Icons.edit_outlined,
-                        onPressed: () => _openEditor(item),
+                        onPressed: () {
+                          KcHaptics.selection(context);
+                          _openEditor(item);
+                        },
                       ),
                       const AnchoredMenuDivider(),
                       AnchoredMenuItem(
@@ -162,7 +169,10 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                         title: l10n.detailDelete,
                         icon: Icons.delete_outline_rounded,
                         foregroundColor: kcSemantic(context, kcDanger),
-                        onPressed: () => _confirmDelete(item),
+                        onPressed: () {
+                          KcHaptics.selection(context);
+                          _confirmDelete(item);
+                        },
                       ),
                     ],
                   ),
@@ -199,8 +209,10 @@ class _ItemDetailPageState extends State<ItemDetailPage> {
                       _LoginPanel(
                         item: item,
                         showPassword: _showPassword,
-                        onTogglePassword: () =>
-                            setState(() => _showPassword = !_showPassword),
+                        onTogglePassword: () {
+                          KcHaptics.selection(context);
+                          setState(() => _showPassword = !_showPassword);
+                        },
                       ),
                     if (item.notes.trim().isNotEmpty)
                       KcTextSection(title: l10n.detailNotes, text: item.notes),
@@ -547,6 +559,7 @@ class _TokenPanel extends StatelessWidget {
                       if (secret.isCounterBased)
                         IconButton.filledTonal(
                           onPressed: () {
+                            KcHaptics.light(context);
                             controller.advanceHotp(item.id);
                           },
                           icon: const Icon(Icons.skip_next_rounded),
@@ -577,7 +590,10 @@ class _TokenPanel extends StatelessWidget {
                     ),
                     const Spacer(),
                     TextButton.icon(
-                      onPressed: () => controller.advanceHotp(item.id),
+                      onPressed: () {
+                        KcHaptics.light(context);
+                        controller.advanceHotp(item.id);
+                      },
                       icon: const Icon(Icons.skip_next_rounded, size: 18),
                       label: Text(l10n.actionNext),
                     ),

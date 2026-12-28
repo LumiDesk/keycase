@@ -339,7 +339,7 @@ class AppLocalizationsZh extends AppLocalizations {
   String get settingsAppearance => '外观';
 
   @override
-  String get settingsAppearanceDesc => '显示模式、主题色、语言与导航栏';
+  String get settingsAppearanceDesc => '显示模式、主题色、语言、触感与导航栏';
 
   @override
   String get settingsGeneral => '全局';
@@ -382,6 +382,12 @@ class AppLocalizationsZh extends AppLocalizations {
 
   @override
   String get settingsLanguage => '语言';
+
+  @override
+  String get settingsHaptics => '触感反馈';
+
+  @override
+  String get settingsHapticsDesc => '导航、开关与操作时提供轻微触感';
 
   @override
   String get languageSystem => '跟随系统';

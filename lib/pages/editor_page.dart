@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import '../app/crypto/base32.dart';
 import '../app/app_theme.dart';
 import '../app/app_typography.dart';
+import '../app/haptics.dart';
 import '../app/keycase_scope.dart';
 import '../app/messages.dart';
 import '../app/models/models.dart';
@@ -239,6 +240,7 @@ class _ItemEditorPageState extends State<ItemEditorPage> {
     if (route == null || !route.isActive) return;
     final navigator = Navigator.of(context);
     if (route.isCurrent && controller.state.isUnlocked) {
+      KcHaptics.light(context);
       navigator.pop(true);
     } else {
       navigator.removeRoute(route);
@@ -256,6 +258,7 @@ class _ItemEditorPageState extends State<ItemEditorPage> {
 
   void _generatePassword() {
     final generated = generatePassword(const PasswordGeneratorOptions());
+    KcHaptics.light(context);
     setState(() {
       _password.text = generated;
       _obscurePassword = false;
@@ -351,9 +354,12 @@ class _ItemEditorPageState extends State<ItemEditorPage> {
                             mainAxisSize: MainAxisSize.min,
                             children: <Widget>[
                               IconButton(
-                                onPressed: () => setState(
-                                  () => _obscurePassword = !_obscurePassword,
-                                ),
+                                onPressed: () {
+                                  KcHaptics.selection(context);
+                                  setState(
+                                    () => _obscurePassword = !_obscurePassword,
+                                  );
+                                },
                                 tooltip: _obscurePassword
                                     ? l10n.actionShowPassword
                                     : l10n.actionHidePassword,
@@ -398,9 +404,10 @@ class _ItemEditorPageState extends State<ItemEditorPage> {
                           obscure: _obscureSecret,
                           onChanged: (_) => setState(() => _error = null),
                           suffix: IconButton(
-                            onPressed: () => setState(
-                              () => _obscureSecret = !_obscureSecret,
-                            ),
+                            onPressed: () {
+                              KcHaptics.selection(context);
+                              setState(() => _obscureSecret = !_obscureSecret);
+                            },
                             tooltip: _obscureSecret
                                 ? l10n.actionShowPassword
                                 : l10n.actionHidePassword,

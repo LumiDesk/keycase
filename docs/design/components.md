@@ -15,6 +15,7 @@
 | 搜索、网格、滑条等自定义面板 | `showKcSheet` |
 | 页面内复杂表单（如修改主密码） | `showSolidDialog` + `SolidDialog` 或整页，不套单选弹层 |
 | 复制到剪贴板 | `copyToClipboard` |
+| 触感反馈 | `KcHaptics.selection` / `.light` / `.medium`（`lib/app/haptics.dart`） |
 | 备注等长文本展示 | `KcTextSection` |
 
 - **单选没有底部弹层入口**：2–8 项静态选项必须走 `KcMenuRow<T>` /
@@ -29,6 +30,10 @@
 - **设置页分两级**：`SettingsPage` 是一级分类入口，二级页在
   `lib/pages/settings_sections.dart`，统一使用 `KcSubHeader`；行内交互继续复用
   `KcSettingsRow`、`KcSwitchRow` 与 `KcMenuRow<T>`，不另造设置控件。
+- **触感统一入口**：所有触感经 `KcHaptics` 触发，每次读取 `hapticFeedback` 偏好；设备不支持或
+  平台调用失败时静默降级。`KcSettingsRow`、`KcSwitchRow`、`KcMenuRow`、`KcCard`、`KcDetailRow`
+  与条目行已内置点击时的选择触感，调用方不要重复触发；页面自定义交互直接调用三档方法，禁止
+  直接使用 Flutter 的 `HapticFeedback`。
 
 ## 1. 页面骨架（`lib/app/common_widgets_scaffold.dart`）
 
@@ -83,7 +88,7 @@
 | `showKcInfo` | 基于 `SolidDialog` 的信息框（隐私/说明），传入应用本地化关闭文案 |
 | `runWithKcLoadingDialog<T>` | 不可取消的阻塞加载框，按路由身份关闭，返回任务结果 |
 | `runWithKcProgressDialog<T>` | 可取消的阻塞进度框；取消只调用 `onCancel`，任务收尾后按路由身份关闭 |
-| `copyToClipboard` | 复制 + 轻反馈；默认 60 秒后清除仍匹配的内容 |
+| `copyToClipboard` | 复制 + 轻反馈与轻击触感；默认 60 秒后清除仍匹配的内容 |
 
 排序、设置项、令牌参数等 2–8 项静态单选直接使用 `KcMenuRow<T>`；视觉令牌在
 `buildKeyCaseTheme()` 里通过 `AnchoredMenuThemeData` 桥接，页面不覆写颜色与圆角。

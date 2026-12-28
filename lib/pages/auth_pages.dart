@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 
 import '../app/app_theme.dart';
+import '../app/haptics.dart';
 import '../app/keycase_controller.dart';
 import '../app/keycase_scope.dart';
 import '../app/messages.dart';
@@ -69,7 +70,10 @@ class _CreateVaultPageState extends State<CreateVaultPage> {
                   autofocus: true,
                   onChanged: (_) => setState(() {}),
                   suffix: IconButton(
-                    onPressed: () => setState(() => _obscure = !_obscure),
+                    onPressed: () {
+                      KcHaptics.selection(context);
+                      setState(() => _obscure = !_obscure);
+                    },
                     tooltip: _obscure
                         ? l10n.actionShowPassword
                         : l10n.actionHidePassword,
@@ -219,7 +223,10 @@ class _UnlockPageState extends State<UnlockPage> with WidgetsBindingObserver {
                       if (state.error != null) controller.clearError();
                     },
                     suffix: IconButton(
-                      onPressed: () => setState(() => _obscure = !_obscure),
+                      onPressed: () {
+                        KcHaptics.selection(context);
+                        setState(() => _obscure = !_obscure);
+                      },
                       tooltip: _obscure
                           ? l10n.actionShowPassword
                           : l10n.actionHidePassword,

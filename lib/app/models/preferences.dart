@@ -81,6 +81,7 @@ class AppPreferences {
     this.customColorValue = 0xFF2563EB,
     this.showTokenCodes = true,
     this.showNextToken = false,
+    this.hapticFeedback = true,
     this.secureScreen = true,
     this.clipboardAutoClear = true,
     this.autoLockSeconds = 0,
@@ -112,6 +113,9 @@ class AppPreferences {
   final int customColorValue;
   final bool showTokenCodes;
   final bool showNextToken;
+
+  /// 导航、开关与完成动作是否提供触感反馈。
+  final bool hapticFeedback;
 
   /// 防止截屏/录屏（FLAG_SECURE）。
   final bool secureScreen;
@@ -171,6 +175,7 @@ class AppPreferences {
     int? customColorValue,
     bool? showTokenCodes,
     bool? showNextToken,
+    bool? hapticFeedback,
     bool? secureScreen,
     bool? clipboardAutoClear,
     int? autoLockSeconds,
@@ -200,6 +205,7 @@ class AppPreferences {
       customColorValue: customColorValue ?? this.customColorValue,
       showTokenCodes: showTokenCodes ?? this.showTokenCodes,
       showNextToken: showNextToken ?? this.showNextToken,
+      hapticFeedback: hapticFeedback ?? this.hapticFeedback,
       secureScreen: secureScreen ?? this.secureScreen,
       clipboardAutoClear: clipboardAutoClear ?? this.clipboardAutoClear,
       autoLockSeconds: autoLockSeconds ?? this.autoLockSeconds,
@@ -233,6 +239,7 @@ class AppPreferences {
     'customColorValue': customColorValue,
     'showTokenCodes': showTokenCodes,
     'showNextToken': showNextToken,
+    'hapticFeedback': hapticFeedback,
     'secureScreen': secureScreen,
     'clipboardAutoClear': clipboardAutoClear,
     'autoLockSeconds': autoLockSeconds,
@@ -277,6 +284,7 @@ class AppPreferences {
           _intValue(json['customColorValue'], 0xFF2563EB) & 0xFFFFFFFF,
       showTokenCodes: _boolValue(json['showTokenCodes'], true),
       showNextToken: _boolValue(json['showNextToken'], false),
+      hapticFeedback: _boolValue(json['hapticFeedback'], true),
       secureScreen: _boolValue(json['secureScreen'], true),
       clipboardAutoClear: _boolValue(json['clipboardAutoClear'], true),
       autoLockSeconds: _autoLockValue(json['autoLockSeconds']),
