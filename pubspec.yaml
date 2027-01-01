@@ -31,7 +31,7 @@ dependencies:
   # 保险库/备份的路径拼接，不手写分隔符。
   path: ^1.9.0
   # 容器正文的 gzip 编解码（vault_container 使用）。
-  archive: ^4.7.1
+  archive: ^4.8.3
   # TOTP/HOTP/Steam 的 HMAC 实现。
   crypto: ^3.0.8
   # Argon2id 与 AES-256-GCM 的纯 Dart 实现，测试与运行时共用。
@@ -41,7 +41,7 @@ dependencies:
   pointycastle: ^4.0.0
   image_picker: ^1.2.4
   solid_dialog: 0.1.1
-  xml: 7.0.1
+  xml: 7.2.0
 
 dev_dependencies:
   flutter_test:
